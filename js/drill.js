@@ -171,10 +171,17 @@
     hint(speech.ok ? "" : "이 기기는 읽어 주기를 할 수 없어요. 글자를 보고 따라 쳐요.", speech.ok ? "" : "warn");
     setItem(D.idx, { silent: true });
     $("#qIntro").hidden = !speech.ok;
+    // 📖 교재내용: 관리자에게만(책 내용은 이 기기·곡 창고에만 있음)
+    const isAdmin = profile.role === "admin" && TT.booknote;
+    $("#qBook").hidden = !isAdmin;
+    if (isAdmin) {
+      const rl = TT.booknote.repeatLabel(item.videoId);
+      $("#qBook").textContent = rl ? `📖 교재내용 · ${rl}` : "📖 교재내용";
+    }
     stopIntro();
     setTimeout(() => { if (D) $("#qStart").focus(); }, 50);
     // 처음부터 할 때만 단원 설명을 저절로 읽어 줍니다(이어서 할 때는 [🔊 설명 듣기]로).
-    if (!cur) setTimeout(() => { if (D && !D.started) playIntro(); }, 400);
+    if (!cur && !opts.quiet) setTimeout(() => { if (D && !D.started) playIntro(); }, 400);
   }
 
   // ── 단원 설명 읽기: 단원을 열면 저절로 읽고, [🔊 설명 듣기]로 다시 들어요. [▶ 시작]을 누르면 멈추고 바로 시작합니다.
@@ -822,6 +829,11 @@
     });
     $("#qCard").addEventListener("click", () => { if (D && D.started) { speakCurrent(); focusInput(); } });
     $("#qStart").addEventListener("click", start);
+    $("#qBook").addEventListener("click", () => {
+      if (!D || !TT.booknote) return;
+      stopIntro();
+      TT.booknote.open(D.item, D.profile);
+    });
     $("#qIntro").addEventListener("click", toggleIntro);
     $("#qSay").addEventListener("click", () => { speakCurrent(); focusInput(); });
     $("#qAnswer").addEventListener("click", sayAnswer);

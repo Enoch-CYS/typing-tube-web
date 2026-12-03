@@ -1,0 +1,380 @@
+// 📖 교재 노트(관리자만) — 단원 시작 화면의 [📖 교재내용]에서 엽니다.
+// 책 쪽 짜임(머리·도입·HOW IT'S USED·DIALOGUE·PRACTICE ①②·FURTHER USE·TIP)을 따른 틀만 앱에 있고,
+// 내용은 아빠가 [✎ 내용 넣기]로 넣습니다. 내용은 이 기기 + 곡 창고(관리자 열쇠)에만 저장하고
+// 공개 앱 파일에는 넣지 않습니다(2026-12-03 결정). 영어 문장은 기기 음성으로 읽어 줍니다.
+(function () {
+  const TT = (window.TT = window.TT || {});
+  const { $, esc, toast, confirmBox } = TT.ui;
+  const store = TT.store;
+
+  // 묶음 순서와 안내 문구(책 쪽의 묶음 제목). 내용은 넣지 않습니다.
+  const SECS = [
+    { id: "how", name: "HOW IT'S USED", guide: "기본 예문으로 표현 익히기" },
+    { id: "dialogue", name: "DIALOGUE", guide: "일상 대화 속에서 활용 감각 키우기", talk: true },
+    { id: "p1", name: "PRACTICE ①", guide: "다양한 내용으로 연습하기", repeat: true },
+    { id: "p2", name: "PRACTICE ②", guide: "다양한 내용으로 연습하기", repeat: true },
+    { id: "further", name: "FURTHER USE", guide: "응용 및 심화 표현 배우기" }
+  ];
+  const GOAL = 10;
+
+  let B = null; // { item, profile, note, editing, list: [], playing, token }
+
+  // ── 문장 붙여 넣기 → 짝 짓기 ──
+  // 영어 줄 다음의 한글 줄을 그 문장의 뜻으로 붙입니다. 「영어 | 한글」 한 줄도 됩니다. 대화는 A: / B: 를 앞에 붙여요.
+  const hasKo = (s) => /[가-힣]/.test(s);
+  const hasEn = (s) => /[A-Za-z]{2,}/.test(s);
+  function parseLines(text) {
+    const out = [];
+    String(text || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean).forEach((line) => {
+      let sp = "";
+      const m = line.match(/^([AB])\s*[:：.)]\s*(.*)$/i);
+      if (m) { sp = m[1].toUpperCase(); line = m[2].trim(); }
+      line = line.replace(/^[•·\-*]\s*/, "");
+      if (line.includes("|")) {
+        const [en, ko] = line.split("|").map((s) => s.trim());
+        out.push({ sp, en, ko: ko || "" });
+      } else if (hasEn(line) && (!hasKo(line) || /^[A-Za-z"'“‘(0-9]/.test(line) && !/[가-힣]{2,}\s*[.?!]?$/.test(line))) {
+        // 영어로 시작하는 줄 = 영어 문장(끝이 한글이면 한글 뜻으로 봄)
+        out.push({ sp, en: line, ko: "" });
+      } else if (out.length && !out[out.length - 1].ko) {
+        out[out.length - 1].ko = line;
+      } else if (out.length) {
+        out[out.length - 1].ko += " " + line;
+      } else {
+        out.push({ sp, en: "", ko: line });
+      }
+    });
+    return out.filter((s) => s.en || s.ko);
+  }
+  const toLines = (list) => (list || []).map((s) => `${s.sp ? s.sp + ": " : ""}${s.en}${s.ko ? "\n" + s.ko : ""}`).join("\n");
+
+  // 단원의 핵심 표현(빨간 글씨): 단원 표현 틀의 영어 부분
+  function keysOf(item) {
+    const en = String((item.lesson && item.lesson.pattern && item.lesson.pattern.en) || "");
+    return en.split(/\s*\/\s*/).map((k) => k.replace(/[가-힣()+~]/g, " ").replace(/\s+/g, " ").trim()).filter((k) => k.length > 2);
+  }
+  function mark(text, keys) {
+    let h = esc(text);
+    keys.forEach((k) => {
+      const re = new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/'/g, "['’]"), "i");
+      h = h.replace(re, (m) => `<em>${m}</em>`);
+    });
+    return h;
+  }
+
+  // ── 음성 ──
+  let voices = [];
+  function loadVoices() { if (window.speechSynthesis) voices = speechSynthesis.getVoices().filter((v) => /^en([-_]US)?/i.test(v.lang)); }
+  if (window.speechSynthesis) { loadVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", loadVoices); }
+  function hush() { if (window.speechSynthesis) speechSynthesis.cancel(); }
+  function speak(i, chain) {
+    if (!B) return;
+    const list = B.list;
+    if (i >= list.length) { stop("다 읽었어요"); return; }
+    const s = list[i];
+    if (!s.en) { speak(i + 1, chain); return; }
+    const token = B.token;
+    const u = new SpeechSynthesisUtterance(s.en);
+    u.lang = "en-US"; u.rate = 0.9;
+    if (voices.length) u.voice = s.sp === "B" && voices[1] ? voices[1] : voices[0];
+    if (s.sp === "B" && voices.length < 2) u.pitch = 1.3;
+    highlight(i);
+    status(chain ? `읽는 중 ${i + 1} / ${list.length}` : "한 문장 읽는 중");
+    let next = false;
+    const go = () => {
+      if (next || !B || token !== B.token) return; next = true;
+      if (chain && B.playing) setTimeout(() => { if (B && token === B.token) speak(i + 1, true); }, 500);
+      else if (!chain) { highlight(-1); status(""); }
+    };
+    u.onend = go;
+    u.onerror = go;
+    setTimeout(go, 2500 + s.en.length * 90); // onend가 안 오는 기기 대비
+    speechSynthesis.speak(u);
+  }
+  function stop(msg) {
+    if (!B) return;
+    B.playing = false; B.token++;
+    hush(); highlight(-1); status(msg || "");
+  }
+  function highlight(i) {
+    if (!B) return;
+    B.list.forEach((s, j) => s.el && s.el.classList.toggle("on", j === i));
+    if (i >= 0 && B.list[i].el) B.list[i].el.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  function status(msg) { const el = $("#bnStatus"); if (el) el.textContent = msg || "문장의 🔊로 하나씩 들을 수도 있어요"; }
+
+  // ── 열고 닫기 ──
+  function open(item, profile) {
+    B = { item, profile, note: store.bookNote(item.videoId), editing: false, list: [], playing: false, token: 0 };
+    TT.app.show("booknote");
+    render();
+    pull(); // 곡 창고에서 최신 내용 받기(관리자 열쇠가 있을 때)
+  }
+  function back() {
+    if (!B) return;
+    const { item, profile } = B;
+    stop(); B = null;
+    TT.drill.open(item, profile, { quiet: true });
+    TT.app.show("drill");
+  }
+  function close() { if (B) { stop(); B = null; } }
+
+  // ── 그리기 ──
+  function render() {
+    const root = $("#bnRoot");
+    if (!B || !root) return;
+    stop();
+    B.list = [];
+    const { item, note } = B;
+    const unit = String(item.unit || "").padStart(2, "0");
+    let html = `
+      <div class="bn-top">
+        <div class="row">
+          <button type="button" class="btn ghost small" data-act="back">← 단원으로</button>
+          <span class="tag">관리자만</span>
+          <button type="button" class="btn small" data-act="edit">${B.editing ? "👀 보기로" : "✎ 내용 넣기"}</button>
+          <span class="bn-sync" id="bnSync"></span>
+        </div>
+        ${B.editing ? "" : `<div class="row bn-play">
+          <button type="button" class="btn primary" data-act="all">▶ 모두 읽기</button>
+          <button type="button" class="btn bn-stop" data-act="stop">⏹ 멈추기</button>
+          <span class="muted" id="bnStatus"></span>
+        </div>`}
+      </div>`;
+    if (B.editing) html += editForm(item, note);
+    else if (!note) html += `<div class="bn-empty"><p>📖 UNIT ${esc(unit)} 「${esc(item.title || "")}」의 교재 노트가 아직 없어요.</p><p>[✎ 내용 넣기]를 눌러 책을 보며 내용을 넣어 주세요. 넣은 내용은 이 기기와 곡 창고(관리자만)에 저장돼요.</p></div>`;
+    else html += view(item, note, unit);
+    root.innerHTML = html;
+    if (!B.editing && note) bindView(root);
+    status("");
+    syncText();
+  }
+
+  function sentRow(s, i, keys, talk) {
+    const badge = talk && s.sp ? `<span class="bn-n ${s.sp === "B" ? "b" : "a"}">${s.sp}</span>` : `<span class="bn-n">${i + 1}</span>`;
+    const idx = B.list.length;
+    B.list.push(Object.assign({}, s));
+    return `<div class="bn-sent" data-i="${idx}">${badge}<div class="bn-t">${s.en ? `<div class="bn-en">${mark(s.en, keys)}</div>` : ""}${s.ko ? `<div class="bn-ko">${esc(s.ko)}</div>` : ""}</div>${s.en ? `<button type="button" class="btn bn-say" title="이 문장 듣기" aria-label="이 문장 듣기">🔊</button>` : ""}</div>`;
+  }
+
+  function view(item, note, unit) {
+    const keys = keysOf(item);
+    const h = note.head || {};
+    const stars = Math.max(1, Math.min(3, Number(h.stars) || 1));
+    let html = `<div class="bn-head">
+        ${h.topic ? `<div class="bn-topic">${esc(h.topic)}</div>` : ""}
+        <div class="bn-unit"><div class="bn-badge"><span class="st">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</span><b>UNIT</b><span class="no">${esc(unit)}</span></div>
+        <div>${h.en ? `<div class="bn-hen">${esc(h.en)}</div>` : ""}${h.ko ? `<div class="bn-hko">${esc(h.ko)}</div>` : ""}</div></div>
+      </div>`;
+    if (h.en) { B.list.push({ en: h.en, ko: h.ko }); }
+    const intro = note.intro || {};
+    if (intro.q || intro.p) html += `<div class="bn-intro">${intro.q ? `<h3>▶ ${esc(intro.q)}</h3>` : ""}${intro.p ? `<p>${esc(intro.p).replace(/\n/g, "<br>")}</p>` : ""}</div>`;
+    const rep = store.bookRepeat()[item.videoId] || {};
+    SECS.forEach((sec) => {
+      const list = (note.secs && note.secs[sec.id]) || [];
+      if (!list.length) return;
+      html += `<div class="bn-sec"><div class="bn-bar"><b>${sec.name}</b><span>${sec.guide}</span>${sec.repeat ? `<span class="bn-rep">10번 반복</span>` : ""}</div>
+        <div class="bn-list">${list.map((s, i) => sentRow(s, i, keys, sec.talk)).join("")}</div>
+        ${sec.repeat ? repeatBox(sec.id, Number(rep[sec.id]) || 0) : ""}</div>`;
+    });
+    const tip = note.tip || {};
+    if (tip.title || tip.text) html += `<div class="bn-tip"><h3>TIP${tip.title ? " · " + esc(tip.title) : ""}</h3>${tip.text ? `<p>${esc(tip.text).replace(/\n/g, "<br>")}</p>` : ""}</div>`;
+    return html;
+  }
+
+  function repeatBox(secId, c) {
+    const dots = Array.from({ length: GOAL }, (_, i) => `<button type="button" class="bn-dot ${i < c ? "done" : ""}" data-rep="${secId}" data-n="${i + 1}" aria-label="${i + 1}번">${i + 1}</button>`).join("");
+    return `<div class="bn-repeat">${dots}<span class="muted">${c >= GOAL ? "🎉 10번 완주!" : `${c} / ${GOAL}`}</span><button type="button" class="btn small ghost" data-reset="${secId}">↺ 다시 세기</button></div>`;
+  }
+
+  function bindView(root) {
+    // 머리의 대표 문장은 목록 0번(카드가 아니라 머리 글자를 누르면 읽음)
+    const head = root.querySelector(".bn-hen");
+    if (head && B.list[0] && !B.list[0].el) { B.list[0].el = head; head.classList.add("bn-click"); head.onclick = () => { stop(); speak(0, false); }; }
+    root.querySelectorAll(".bn-sent").forEach((el) => {
+      const i = Number(el.dataset.i);
+      B.list[i].el = el;
+      const btn = el.querySelector(".bn-say");
+      if (btn) btn.onclick = () => { stop(); speak(i, false); };
+    });
+  }
+
+  // ── 반복 세기: 동그라미를 누르면 그 번호까지 채워요(같은 번호를 다시 누르면 하나 줄어요) ──
+  function setRepeat(secId, n) {
+    const all = store.bookRepeat();
+    const vid = B.item.videoId;
+    const cur = Object.assign({}, all[vid]);
+    const c = Number(cur[secId]) || 0;
+    cur[secId] = n === c ? n - 1 : n;
+    cur.updatedAt = new Date().toISOString();
+    all[vid] = cur;
+    store.saveBookRepeat(all);
+    if (cur[secId] === GOAL && c < GOAL) toast("🎉 10번 반복 완주! 꾸준함이 실력이 돼요.");
+    redrawRepeat(secId, cur[secId]);
+    pushRepeat();
+  }
+  function redrawRepeat(secId, c) {
+    const box = document.querySelector(`.bn-repeat [data-reset="${secId}"]`);
+    if (box) box.parentElement.outerHTML = repeatBox(secId, c);
+  }
+
+  // ── ✎ 내용 넣기 ──
+  function editForm(item, note) {
+    const n = note || {};
+    const h = n.head || {}, intro = n.intro || {}, tip = n.tip || {};
+    const ta = (id, val, ph, rows = 6) => `<textarea id="${id}" rows="${rows}" placeholder="${esc(ph)}">${esc(val || "")}</textarea>`;
+    const inp = (id, val, ph) => `<input id="${id}" type="text" value="${esc(val || "")}" placeholder="${esc(ph)}">`;
+    let html = `<form class="bn-edit" id="bnForm">
+      <p class="muted">책을 보며 칸마다 넣어 주세요. 예문 칸은 <b>영어 줄 다음 줄에 한글 뜻</b>을 쓰면 짝이 지어져요(「영어 | 한글」 한 줄도 돼요). 대화는 줄 앞에 <b>A:</b> / <b>B:</b>를 붙여요. 비워 둔 칸은 화면에 나오지 않아요.</p>
+      <fieldset><legend>머리</legend>
+        <label>주제 한 줄 ${inp("bnTopic", h.topic, "쪽 맨 위 띠의 한 줄")}</label>
+        <label>별 난이도 <select id="bnStars">${[1, 2, 3].map((s) => `<option value="${s}" ${Number(h.stars || 1) === s ? "selected" : ""}>${"★".repeat(s)}${"☆".repeat(3 - s)}</option>`).join("")}</select></label>
+        <label>대표 영어 문장 ${inp("bnHeadEn", h.en, "UNIT 옆 큰 영어 문장")}</label>
+        <label>대표 문장 뜻 ${inp("bnHeadKo", h.ko, "그 아래 한글 뜻")}</label>
+      </fieldset>
+      <fieldset><legend>도입 상자</legend>
+        <label>질문 제목 ${inp("bnIntroQ", intro.q, "▶ 표시 옆 질문")}</label>
+        <label>설명 ${ta("bnIntroP", intro.p, "도입 설명 문단", 4)}</label>
+      </fieldset>`;
+    SECS.forEach((sec) => {
+      const list = (n.secs && n.secs[sec.id]) || [];
+      html += `<fieldset><legend>${sec.name} <span class="muted">· ${sec.guide}</span></legend>
+        ${ta("bnSec_" + sec.id, toLines(list), sec.talk ? "A: (영어)\n(한글 뜻)\nB: (영어)\n(한글 뜻)" : "(영어 문장)\n(한글 뜻)\n(영어 문장)\n(한글 뜻)", sec.talk ? 8 : 6)}
+        <span class="muted" data-count="${sec.id}">${list.length ? list.length + "문장" : ""}</span>
+      </fieldset>`;
+    });
+    html += `<fieldset><legend>TIP</legend>
+        <label>제목 ${inp("bnTipT", tip.title, "TIP 옆 제목")}</label>
+        <label>내용 ${ta("bnTipP", tip.text, "TIP 상자 내용", 4)}</label>
+      </fieldset>
+      <div class="row"><button type="submit" class="btn primary big">💾 저장</button><button type="button" class="btn ghost" data-act="edit">취소</button></div>
+    </form>`;
+    return html;
+  }
+  function readForm() {
+    const v = (id) => (($("#" + id) || {}).value || "").trim();
+    const secs = {};
+    SECS.forEach((sec) => { const list = parseLines(v("bnSec_" + sec.id)); if (list.length) secs[sec.id] = list; });
+    return {
+      vid: B.item.videoId,
+      head: { topic: v("bnTopic"), stars: Number(v("bnStars")) || 1, en: v("bnHeadEn"), ko: v("bnHeadKo") },
+      intro: { q: v("bnIntroQ"), p: v("bnIntroP") },
+      secs,
+      tip: { title: v("bnTipT"), text: v("bnTipP") },
+      updatedAt: new Date().toISOString()
+    };
+  }
+  function save() {
+    const note = readForm();
+    store.saveBookNote(note);
+    B.note = note; B.editing = false;
+    const c = store.cloud();
+    store.saveCloud({ dirtyNotes: [...new Set((c.dirtyNotes || []).concat(note.vid))] });
+    render();
+    toast("교재 노트를 저장했어요.");
+    push();
+  }
+
+  // ── 곡 창고(관리자 열쇠): 올리기·받기 ──
+  const cloudOn = () => TT.cloud && TT.cloud.enabled() && TT.cloud.isAdmin();
+  function syncText(msg) {
+    const el = $("#bnSync");
+    if (!el) return;
+    if (msg != null) { el.textContent = msg; return; }
+    if (!cloudOn()) { el.textContent = "이 기기에만 저장"; return; }
+    const c = store.cloud();
+    el.textContent = (c.dirtyNotes || []).length || c.dirtyRepeat ? "☁ 올릴 것 있음" : "☁ 곡 창고와 맞춤";
+  }
+  async function push() {
+    if (!cloudOn()) { syncText(); return; }
+    try {
+      for (const vid of (store.cloud().dirtyNotes || []).slice()) {
+        const note = store.bookNote(vid);
+        if (note) await TT.cloud.call("saveBookNote", { note });
+        store.saveCloud({ dirtyNotes: (store.cloud().dirtyNotes || []).filter((x) => x !== vid) });
+      }
+      if (store.cloud().dirtyRepeat) {
+        await TT.cloud.call("saveBookRepeat", { repeat: store.bookRepeat() });
+        store.saveCloud({ dirtyRepeat: false });
+      }
+      syncText();
+    } catch (e) {
+      syncText(/모르는 요청/.test(e.message) ? "☁ 곡 창고 스크립트를 새로 배포해 주세요" : "☁ 나중에 다시 올려요");
+    }
+  }
+  let repeatTimer = null;
+  function pushRepeat() {
+    store.saveCloud({ dirtyRepeat: true });
+    clearTimeout(repeatTimer);
+    repeatTimer = setTimeout(push, 1500);
+    syncText();
+  }
+  async function pull() {
+    if (!cloudOn()) { syncText(); return; }
+    syncText("☁ 받는 중…");
+    try {
+      await push();
+      const data = await TT.cloud.call("bookPull");
+      const local = store.bookNotes();
+      const dirty = new Set(store.cloud().dirtyNotes || []);
+      (data.notes || []).forEach((n) => {
+        if (!n || !n.vid || dirty.has(n.vid)) return;
+        if (!local[n.vid] || String(n.updatedAt || "") > String(local[n.vid].updatedAt || "")) local[n.vid] = n;
+      });
+      store.replaceBookNotes(local);
+      const rep = store.bookRepeat();
+      Object.entries(data.repeat || {}).forEach(([vid, r]) => {
+        if (!store.cloud().dirtyRepeat && (!rep[vid] || String(r.updatedAt || "") > String(rep[vid].updatedAt || ""))) rep[vid] = r;
+      });
+      store.saveBookRepeat(rep);
+      if (B && !B.editing) { B.note = store.bookNote(B.item.videoId); render(); }
+      syncText();
+    } catch (e) {
+      syncText(/모르는 요청/.test(e.message) ? "☁ 곡 창고 스크립트를 새로 배포해 주세요" : "☁ 받지 못했어요(이 기기 내용으로 보여요)");
+    }
+  }
+
+  // 단원 시작 화면 단추에 쓰는 짧은 반복 표시(예: ①3 ②10)
+  function repeatLabel(vid) {
+    const r = store.bookRepeat()[vid];
+    if (!r) return "";
+    const p = [];
+    if (r.p1) p.push(`①${r.p1}`);
+    if (r.p2) p.push(`②${r.p2}`);
+    return p.join(" ");
+  }
+
+  function init() {
+    const root = $("#bnRoot");
+    if (!root) return;
+    root.addEventListener("click", async (e) => {
+      const t = e.target.closest("button");
+      if (!t || !B) return;
+      const act = t.dataset.act;
+      if (act === "back") back();
+      else if (act === "edit") { B.editing = !B.editing; render(); }
+      else if (act === "all") { stop(); B.playing = true; speak(0, true); }
+      else if (act === "stop") stop("멈췄어요");
+      else if (t.dataset.rep) setRepeat(t.dataset.rep, Number(t.dataset.n));
+      else if (t.dataset.reset) {
+        const sec = SECS.find((s) => s.id === t.dataset.reset);
+        if (await confirmBox("반복 횟수 다시 세기", `${sec ? sec.name : ""}의 반복 횟수를 0으로 되돌릴까요?`, "0으로 되돌리기", true)) {
+          const all = store.bookRepeat();
+          const cur = Object.assign({}, all[B.item.videoId], { [t.dataset.reset]: 0, updatedAt: new Date().toISOString() });
+          all[B.item.videoId] = cur;
+          store.saveBookRepeat(all);
+          redrawRepeat(t.dataset.reset, 0);
+          pushRepeat();
+        }
+      }
+    });
+    root.addEventListener("submit", (e) => { if (e.target.id === "bnForm") { e.preventDefault(); save(); } });
+    root.addEventListener("input", (e) => {
+      const m = e.target.id && e.target.id.match(/^bnSec_(\w+)$/);
+      if (m) { const el = root.querySelector(`[data-count="${m[1]}"]`); const n = parseLines(e.target.value).length; if (el) el.textContent = n ? `${n}문장으로 읽혀요` : ""; }
+    });
+    window.addEventListener("online", () => { if (store.cloud().dirtyNotes && store.cloud().dirtyNotes.length) push(); });
+  }
+
+  TT.booknote = { init, open, close, back, parseLines, repeatLabel, pull };
+})();

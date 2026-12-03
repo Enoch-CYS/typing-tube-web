@@ -139,6 +139,14 @@
       if (n) write("records", r);
       return n;
     },
+    // ── 교재 노트(관리자만): 책 쪽 짜임 틀에 아빠가 넣은 내용 + PRACTICE 10번 반복 ──
+    // 공개 앱 파일에는 없고, 이 기기와 곡 창고(관리자 열쇠)에만 있습니다(2026-12-03).
+    bookNotes() { return read("bookNotes", {}); },
+    bookNote(vid) { return this.bookNotes()[vid] || null; },
+    saveBookNote(note) { const all = this.bookNotes(); all[note.vid] = note; return write("bookNotes", all); },
+    replaceBookNotes(all) { return write("bookNotes", all || {}); },
+    bookRepeat() { return read("bookRepeat", {}); },
+    saveBookRepeat(all) { return write("bookRepeat", all || {}); },
     clearRecords(pid) {
       const r = this.allRecords();
       delete r[pid];
@@ -157,7 +165,9 @@
         records: this.allRecords(),
         songs: this.localSongs(),
         hiddenSongs: this.hiddenSongs(),
-        settings: this.settings()
+        settings: this.settings(),
+        bookNotes: this.bookNotes(),
+        bookRepeat: this.bookRepeat()
       };
     },
     isBackup(obj) {
@@ -171,6 +181,8 @@
       write("songs", obj.songs || {});
       write("hiddenSongs", Array.isArray(obj.hiddenSongs) ? obj.hiddenSongs : []);
       if (obj.settings) write("settings", obj.settings);
+      if (obj.bookNotes) write("bookNotes", obj.bookNotes);
+      if (obj.bookRepeat) write("bookRepeat", obj.bookRepeat);
       write("version", VERSION);
       return true;
     }

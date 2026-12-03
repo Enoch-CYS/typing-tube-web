@@ -14,6 +14,7 @@
     if (app.screen === "practice" && name !== "practice") TT.practice.close();
     if (app.screen === "maker" && name !== "maker") TT.maker.close();
     if (app.screen === "drill" && name !== "drill") TT.drill.close();
+    if (app.screen === "booknote" && name !== "booknote" && TT.booknote) TT.booknote.close();
     $$("main > [data-screen]").forEach((s) => { s.hidden = s.dataset.screen !== name; });
     app.screen = name;
     document.body.dataset.view = name; // 화면별 여백 조정용(data-screen과 이름이 겹치지 않게)
@@ -904,6 +905,7 @@
     initSetup();
     TT.practice.init();
     TT.drill.init();
+    if (TT.booknote) TT.booknote.init();
     TT.maker.init();
     if (location.protocol === "file:") {
       $("#fileWarn").hidden = false;

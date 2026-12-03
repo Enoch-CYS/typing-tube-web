@@ -172,6 +172,7 @@
               <div class="row center">
                 <button id="qIntro" type="button" class="btn">🔊 설명 듣기</button>
                 <button id="qStart" type="button" class="btn primary big">▶ 시작</button>
+                <button id="qBook" type="button" class="btn" hidden>📖 교재내용</button>
               </div>
             </div>
           </div>
@@ -209,6 +210,11 @@
     </section>
 
     <!-- 5. 완료 -->
+    <!-- 4-3. 교재 노트(관리자만): 책 쪽 짜임 틀 + 아빠가 넣은 내용. 내용은 이 기기·곡 창고에만 -->
+    <section data-screen="booknote" class="screen narrow" hidden>
+      <div id="bnRoot" class="bn"></div>
+    </section>
+
     <section data-screen="done" class="screen narrow" hidden>
       <div class="card done-card">
         <p id="doneWho" class="done-who"></p>
@@ -412,6 +418,7 @@
   <script src="js/praise.js"></script>
   <script src="js/practice.js"></script>
   <script src="js/drill.js"></script>
+  <script src="js/booknote.js"></script>
   <script src="js/maker.js"></script>
   <script src="js/app.js"></script>
 </body>

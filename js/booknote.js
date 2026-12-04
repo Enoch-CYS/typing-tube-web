@@ -21,6 +21,13 @@
     p1: { name: "💡 중요 포인트 ①", where: "PRACTICE ① 앞", hint: "핵심 짚기 (예: 표현의 위치와 강조)" },
     further: { name: "💡 중요 포인트 ②", where: "FURTHER USE 앞", hint: "넓혀 쓰기 (예: 비슷한 말로 바꿔 쓰기)" }
   };
+  // DIALOGUE도 여러 개(2026-12-04). 예전 노트의 secs.dialogue 하나도 그대로 읽음
+  function dialoguesOf(note) {
+    if (!note) return [];
+    if (Array.isArray(note.dialogues)) return note.dialogues.filter((d) => d && d.lines && d.lines.length);
+    const one = note.secs && note.secs.dialogue;
+    return one && one.length ? [{ title: "", lines: one }] : [];
+  }
   // TIP은 여러 개(예전 노트의 tip 하나도 그대로 읽음)
   function tipsOf(note) {
     if (!note) return [];
@@ -85,8 +92,18 @@
   }
 
   // ── 음성 ──
-  let voices = [];
-  function loadVoices() { if (window.speechSynthesis) voices = speechSynthesis.getVoices().filter((v) => /^en([-_]US)?/i.test(v.lang)); }
+  let voices = [], voiceA = null, voiceB = null;
+  // 대화 목소리: A = 남자, B = 여자(기기에 있는 목소리 이름으로 고름). 못 찾으면 B를 조금 높게 읽어 구분해요.
+  const MALE = /\b(male|man|david|mark|guy|alex|daniel|fred|tom|aaron|arthur|ryan|eric|christopher|brian|james|reed|rocko|ralph|bruce|junior)\b/i;
+  const FEMALE = /\b(female|woman|zira|samantha|aria|jenny|susan|karen|victoria|allison|ava|serena|kate|emma|joanna|salli|kimberly|ivy|linda|michelle|moira|tessa|fiona|veena|nicky|samantha)\b/i;
+  function loadVoices() {
+    if (!window.speechSynthesis) return;
+    const all = speechSynthesis.getVoices();
+    voices = all.filter((v) => /^en[-_]US/i.test(v.lang));
+    if (!voices.length) voices = all.filter((v) => /^en/i.test(v.lang));
+    voiceA = voices.find((v) => MALE.test(v.name) && !FEMALE.test(v.name)) || null;
+    voiceB = voices.find((v) => FEMALE.test(v.name)) || null;
+  }
   if (window.speechSynthesis) { loadVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", loadVoices); }
   function hush() { if (window.speechSynthesis) speechSynthesis.cancel(); }
   function speak(i, chain) {
@@ -98,8 +115,16 @@
     const token = B.token;
     const u = new SpeechSynthesisUtterance(s.en);
     u.lang = "en-US"; u.rate = 0.9;
-    if (voices.length) u.voice = s.sp === "B" && voices[1] ? voices[1] : voices[0];
-    if (s.sp === "B" && voices.length < 2) u.pitch = 1.3;
+    if (s.sp === "A") {
+      u.voice = voiceA || voices[0] || null;
+      if (!voiceA) u.pitch = 0.85; // 남자 목소리가 없으면 조금 낮게
+    } else if (s.sp === "B") {
+      u.voice = voiceB || (voiceA ? voices.find((v) => v !== voiceA) : voices[1]) || voices[0] || null;
+      if (!voiceB && (!u.voice || u.voice === voiceA || voices.length < 2)) u.pitch = 1.3; // 여자 목소리가 없으면 조금 높게
+    } else if (voices.length) {
+      u.voice = voiceB || voices[0];
+    }
+    if (!u.voice) delete u.voice;
     highlight(i);
     status(chain ? `읽는 중 ${i + 1} / ${list.length}` : "한 문장 읽는 중");
     let next = false;
@@ -202,6 +227,16 @@
       if (pt && (pt.title || pt.text)) {
         html += `<div class="bn-point"><h3>💡 중요 포인트${pt.title ? " · " + esc(pt.title) : ""}</h3>${pt.text ? `<p>${esc(pt.text).replace(/\n/g, "<br>")}</p>` : ""}</div>`;
       }
+      if (sec.talk) {
+        const ds = dialoguesOf(note);
+        ds.forEach((d, di) => {
+          const no = ds.length > 1 ? ` ${di + 1}` : "";
+          html += `<div class="bn-sec"><div class="bn-bar"><b>${sec.name}${no}</b><span>${sec.guide}</span></div>
+            ${d.title ? `<div class="bn-dia-title">🎬 ${esc(d.title)}</div>` : ""}
+            <div class="bn-list">${d.lines.map((s, i) => sentRow(s, i, keys, true)).join("")}</div></div>`;
+        });
+        return;
+      }
       const list = (note.secs && note.secs[sec.id]) || [];
       if (!list.length) return;
       html += `<div class="bn-sec"><div class="bn-bar"><b>${sec.name}</b><span>${sec.guide}</span>${sec.repeat ? `<span class="bn-rep">10번 반복</span>` : ""}</div>
@@ -279,6 +314,15 @@
           <label>내용 ${ta("bnPt_" + sec.id + "_p", pt.text, "이 단원에서 꼭 짚을 점", 3)}</label>
         </fieldset>`;
       }
+      if (sec.talk) {
+        const ds = dialoguesOf(n);
+        html += `<fieldset><legend>${sec.name} <span class="muted">· ${sec.guide} · 여러 개 넣을 수 있어요</span></legend>
+          <p class="muted">줄 앞에 <b>A:</b>(남자 목소리) / <b>B:</b>(여자 목소리)를 붙이고, 다음 줄에 한글 뜻을 써요. 직접 지은 대화도 좋아요.</p>
+          <div id="bnDialogs">${(ds.length ? ds : [{}]).map((d) => diaRow(d)).join("")}</div>
+          <div class="row"><button type="button" class="btn small" data-act="addDia">➕ DIALOGUE 더하기</button></div>
+        </fieldset>`;
+        return;
+      }
       const list = (n.secs && n.secs[sec.id]) || [];
       html += `<fieldset><legend>${sec.name} <span class="muted">· ${sec.guide}</span></legend>
         ${ta("bnSec_" + sec.id, toLines(list), sec.talk ? "A: (영어)\n(한글 뜻)\nB: (영어)\n(한글 뜻)" : "(영어 문장)\n(한글 뜻)\n(영어 문장)\n(한글 뜻)", sec.talk ? 8 : 6)}
@@ -293,6 +337,14 @@
     </form>`;
     return html;
   }
+  function diaRow(d) {
+    const lines = d.lines || [];
+    return `<div class="bn-diarow">
+      <label>상황(선택) <input type="text" class="bn-dia-t" value="${esc(d.title || "")}" placeholder="예: 팀 이름 정하기"></label>
+      <textarea class="bn-dia-p" rows="8" placeholder="A: (영어)&#10;(한글 뜻)&#10;B: (영어)&#10;(한글 뜻)">${esc(toLines(lines))}</textarea>
+      <div class="row"><span class="muted bn-dia-count">${lines.length ? lines.length + "줄" : ""}</span><button type="button" class="btn small ghost" data-act="delDia">🗑 이 DIALOGUE 빼기</button></div>
+    </div>`;
+  }
   function tipRow(t) {
     return `<div class="bn-tiprow">
       <label>TIP 제목 <input type="text" class="bn-tip-t" value="${esc(t.title || "")}" placeholder="TIP 옆 제목"></label>
@@ -303,7 +355,11 @@
   function readForm() {
     const v = (id) => (($("#" + id) || {}).value || "").trim();
     const secs = {};
-    SECS.forEach((sec) => { const list = parseLines(v("bnSec_" + sec.id)); if (list.length) secs[sec.id] = list; });
+    SECS.forEach((sec) => { if (sec.talk) return; const list = parseLines(v("bnSec_" + sec.id)); if (list.length) secs[sec.id] = list; });
+    const dialogues = [...document.querySelectorAll("#bnDialogs .bn-diarow")].map((row) => ({
+      title: row.querySelector(".bn-dia-t").value.trim(),
+      lines: parseLines(row.querySelector(".bn-dia-p").value)
+    })).filter((d) => d.lines.length);
     const points = {};
     Object.keys(POINTS).forEach((id) => {
       const title = v(`bnPt_${id}_t`), text = v(`bnPt_${id}_p`);
@@ -318,7 +374,7 @@
       vid: B.item.videoId,
       head: { topic: v("bnTopic"), stars: Number(v("bnStars")) || 1, en: v("bnHeadEn"), ko: v("bnHeadKo") },
       intro: { q: v("bnIntroQ"), p: v("bnIntroP") },
-      secs, points, tips,
+      secs, dialogues, points, tips,
       updatedAt: new Date().toISOString()
     };
     if (keys) note.keys = keys;
@@ -415,6 +471,14 @@
       else if (act === "edit") { B.editing = !B.editing; render(); }
       else if (act === "all") { stop(); B.playing = true; speak(0, true); }
       else if (act === "stop") stop("멈췄어요");
+      else if (act === "addDia") {
+        const box = $("#bnDialogs");
+        if (box) { box.insertAdjacentHTML("beforeend", diaRow({})); const last = box.lastElementChild.querySelector(".bn-dia-p"); if (last) last.focus(); }
+      }
+      else if (act === "delDia") {
+        const row = t.closest(".bn-diarow"), box = $("#bnDialogs");
+        if (row && box) { row.remove(); if (!box.children.length) box.insertAdjacentHTML("beforeend", diaRow({})); }
+      }
       else if (act === "addTip") {
         const box = $("#bnTips");
         if (box) { box.insertAdjacentHTML("beforeend", tipRow({})); const last = box.lastElementChild.querySelector(".bn-tip-t"); if (last) last.focus(); }
@@ -438,6 +502,12 @@
     });
     root.addEventListener("submit", (e) => { if (e.target.id === "bnForm") { e.preventDefault(); save(); } });
     root.addEventListener("input", (e) => {
+      if (e.target.classList && e.target.classList.contains("bn-dia-p")) {
+        const row = e.target.closest(".bn-diarow"), n = parseLines(e.target.value).length;
+        const el = row && row.querySelector(".bn-dia-count");
+        if (el) el.textContent = n ? `${n}줄로 읽혀요` : "";
+        return;
+      }
       const m = e.target.id && e.target.id.match(/^bnSec_(\w+)$/);
       if (m) { const el = root.querySelector(`[data-count="${m[1]}"]`); const n = parseLines(e.target.value).length; if (el) el.textContent = n ? `${n}문장으로 읽혀요` : ""; }
     });

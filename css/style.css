@@ -677,3 +677,6 @@ body[data-view="drill"] main { padding-top: 12px; padding-bottom: 16px; }
 .bn-point-edit { border-color: var(--cursor) !important; }
 .bn-tiprow { display: grid; gap: 6px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
 .bn-tiprow .btn { justify-self: start; }
+.bn-dia-title { margin: 8px 2px 0; font-size: 14px; color: var(--ink-soft); font-weight: 700; }
+.bn-diarow { display: grid; gap: 6px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.bn-diarow .row { justify-content: space-between; align-items: center; }

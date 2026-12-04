@@ -16,6 +16,18 @@
     { id: "further", name: "FURTHER USE", guide: "응용 및 심화 표현 배우기" }
   ];
   const GOAL = 10;
+  // 💡 중요 포인트 칸(2026-12-04): 묶음 id 앞에 놓이는 칸과 기본 소제목(넣는 칸의 안내)
+  const POINTS = {
+    p1: { name: "💡 중요 포인트 ①", where: "PRACTICE ① 앞", hint: "핵심 짚기 (예: 표현의 위치와 강조)" },
+    further: { name: "💡 중요 포인트 ②", where: "FURTHER USE 앞", hint: "넓혀 쓰기 (예: 비슷한 말로 바꿔 쓰기)" }
+  };
+  // TIP은 여러 개(예전 노트의 tip 하나도 그대로 읽음)
+  function tipsOf(note) {
+    if (!note) return [];
+    if (Array.isArray(note.tips)) return note.tips.filter((t) => t && (t.title || t.text));
+    const t = note.tip || {};
+    return t.title || t.text ? [t] : [];
+  }
 
   let B = null; // { item, profile, note, editing, list: [], playing, token }
 
@@ -185,14 +197,22 @@
     if (intro.q || intro.p) html += `<div class="bn-intro">${intro.q ? `<h3>▶ ${esc(intro.q)}</h3>` : ""}${intro.p ? `<p>${esc(intro.p).replace(/\n/g, "<br>")}</p>` : ""}</div>`;
     const rep = store.bookRepeat()[item.videoId] || {};
     SECS.forEach((sec) => {
+      // 💡 중요 포인트: PRACTICE ① 앞, FURTHER USE 앞(아빠가 넣는 칸)
+      const pt = POINTS[sec.id] && ((note.points || {})[sec.id] || {});
+      if (pt && (pt.title || pt.text)) {
+        html += `<div class="bn-point"><h3>💡 중요 포인트${pt.title ? " · " + esc(pt.title) : ""}</h3>${pt.text ? `<p>${esc(pt.text).replace(/\n/g, "<br>")}</p>` : ""}</div>`;
+      }
       const list = (note.secs && note.secs[sec.id]) || [];
       if (!list.length) return;
       html += `<div class="bn-sec"><div class="bn-bar"><b>${sec.name}</b><span>${sec.guide}</span>${sec.repeat ? `<span class="bn-rep">10번 반복</span>` : ""}</div>
         <div class="bn-list">${list.map((s, i) => sentRow(s, i, keys, sec.talk)).join("")}</div>
         ${sec.repeat ? repeatBox(sec.id, Number(rep[sec.id]) || 0) : ""}</div>`;
     });
-    const tip = note.tip || {};
-    if (tip.title || tip.text) html += `<div class="bn-tip"><h3>TIP${tip.title ? " · " + esc(tip.title) : ""}</h3>${tip.text ? `<p>${esc(tip.text).replace(/\n/g, "<br>")}</p>` : ""}</div>`;
+    const tips = tipsOf(note);
+    tips.forEach((tip, i) => {
+      const no = tips.length > 1 ? ` ${i + 1}` : "";
+      html += `<div class="bn-tip"><h3>TIP${no}${tip.title ? " · " + esc(tip.title) : ""}</h3>${tip.text ? `<p>${esc(tip.text).replace(/\n/g, "<br>")}</p>` : ""}</div>`;
+    });
     return html;
   }
 
@@ -235,7 +255,8 @@
   // ── ✎ 내용 넣기 ──
   function editForm(item, note) {
     const n = note || {};
-    const h = n.head || {}, intro = n.intro || {}, tip = n.tip || {};
+    const h = n.head || {}, intro = n.intro || {}, pts = n.points || {};
+    const tips = tipsOf(n);
     const ta = (id, val, ph, rows = 6) => `<textarea id="${id}" rows="${rows}" placeholder="${esc(ph)}">${esc(val || "")}</textarea>`;
     const inp = (id, val, ph) => `<input id="${id}" type="text" value="${esc(val || "")}" placeholder="${esc(ph)}">`;
     let html = `<form class="bn-edit" id="bnForm">
@@ -251,32 +272,57 @@
         <label>설명 ${ta("bnIntroP", intro.p, "도입 설명 문단", 4)}</label>
       </fieldset>`;
     SECS.forEach((sec) => {
+      if (POINTS[sec.id]) {
+        const P = POINTS[sec.id], pt = pts[sec.id] || {};
+        html += `<fieldset class="bn-point-edit"><legend>${P.name} <span class="muted">· ${P.where}</span></legend>
+          <label>소제목 ${inp("bnPt_" + sec.id + "_t", pt.title, P.hint)}</label>
+          <label>내용 ${ta("bnPt_" + sec.id + "_p", pt.text, "이 단원에서 꼭 짚을 점", 3)}</label>
+        </fieldset>`;
+      }
       const list = (n.secs && n.secs[sec.id]) || [];
       html += `<fieldset><legend>${sec.name} <span class="muted">· ${sec.guide}</span></legend>
         ${ta("bnSec_" + sec.id, toLines(list), sec.talk ? "A: (영어)\n(한글 뜻)\nB: (영어)\n(한글 뜻)" : "(영어 문장)\n(한글 뜻)\n(영어 문장)\n(한글 뜻)", sec.talk ? 8 : 6)}
         <span class="muted" data-count="${sec.id}">${list.length ? list.length + "문장" : ""}</span>
       </fieldset>`;
     });
-    html += `<fieldset><legend>TIP</legend>
-        <label>제목 ${inp("bnTipT", tip.title, "TIP 옆 제목")}</label>
-        <label>내용 ${ta("bnTipP", tip.text, "TIP 상자 내용", 4)}</label>
+    html += `<fieldset><legend>TIP <span class="muted">· 여러 개 넣을 수 있어요</span></legend>
+        <div id="bnTips">${(tips.length ? tips : [{}]).map((t) => tipRow(t)).join("")}</div>
+        <div class="row"><button type="button" class="btn small" data-act="addTip">➕ TIP 더하기</button></div>
       </fieldset>
       <div class="row"><button type="submit" class="btn primary big">💾 저장</button><button type="button" class="btn ghost" data-act="edit">취소</button></div>
     </form>`;
     return html;
   }
+  function tipRow(t) {
+    return `<div class="bn-tiprow">
+      <label>TIP 제목 <input type="text" class="bn-tip-t" value="${esc(t.title || "")}" placeholder="TIP 옆 제목"></label>
+      <label>내용 <textarea class="bn-tip-p" rows="3" placeholder="TIP 상자 내용">${esc(t.text || "")}</textarea></label>
+      <button type="button" class="btn small ghost" data-act="delTip">🗑 이 TIP 빼기</button>
+    </div>`;
+  }
   function readForm() {
     const v = (id) => (($("#" + id) || {}).value || "").trim();
     const secs = {};
     SECS.forEach((sec) => { const list = parseLines(v("bnSec_" + sec.id)); if (list.length) secs[sec.id] = list; });
-    return {
+    const points = {};
+    Object.keys(POINTS).forEach((id) => {
+      const title = v(`bnPt_${id}_t`), text = v(`bnPt_${id}_p`);
+      if (title || text) points[id] = { title, text };
+    });
+    const tips = [...document.querySelectorAll("#bnTips .bn-tiprow")].map((row) => ({
+      title: row.querySelector(".bn-tip-t").value.trim(),
+      text: row.querySelector(".bn-tip-p").value.trim()
+    })).filter((t) => t.title || t.text);
+    const keys = B.note && B.note.keys; // 강조 표현 목록은 그대로 이어 받음
+    const note = {
       vid: B.item.videoId,
       head: { topic: v("bnTopic"), stars: Number(v("bnStars")) || 1, en: v("bnHeadEn"), ko: v("bnHeadKo") },
       intro: { q: v("bnIntroQ"), p: v("bnIntroP") },
-      secs,
-      tip: { title: v("bnTipT"), text: v("bnTipP") },
+      secs, points, tips,
       updatedAt: new Date().toISOString()
     };
+    if (keys) note.keys = keys;
+    return note;
   }
   function save() {
     const note = readForm();
@@ -369,6 +415,14 @@
       else if (act === "edit") { B.editing = !B.editing; render(); }
       else if (act === "all") { stop(); B.playing = true; speak(0, true); }
       else if (act === "stop") stop("멈췄어요");
+      else if (act === "addTip") {
+        const box = $("#bnTips");
+        if (box) { box.insertAdjacentHTML("beforeend", tipRow({})); const last = box.lastElementChild.querySelector(".bn-tip-t"); if (last) last.focus(); }
+      }
+      else if (act === "delTip") {
+        const row = t.closest(".bn-tiprow"), box = $("#bnTips");
+        if (row && box) { row.remove(); if (!box.children.length) box.insertAdjacentHTML("beforeend", tipRow({})); }
+      }
       else if (t.dataset.rep) setRepeat(t.dataset.rep, Number(t.dataset.n));
       else if (t.dataset.reset) {
         const sec = SECS.find((s) => s.id === t.dataset.reset);

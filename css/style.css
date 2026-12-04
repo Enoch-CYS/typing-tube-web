@@ -671,3 +671,9 @@ body[data-view="drill"] main { padding-top: 12px; padding-bottom: 16px; }
 .bn-edit input, .bn-edit select, .bn-edit textarea { font: inherit; font-size: 16px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); width: 100%; }
 .bn-edit textarea { min-height: 120px; line-height: 1.5; }
 .bn-summary { margin-top: 14px; background: var(--cursor-soft); border: 1px dashed var(--cursor); border-radius: 12px; padding: 10px 12px; font-size: 14px; line-height: 1.5; }
+.bn-point { margin-top: 20px; background: var(--surface); border-left: 6px solid var(--cursor); border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow); }
+.bn-point h3 { margin: 0 0 6px; font-size: 16px; color: var(--ink); }
+.bn-point p { margin: 0; line-height: 1.6; }
+.bn-point-edit { border-color: var(--cursor) !important; }
+.bn-tiprow { display: grid; gap: 6px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.bn-tiprow .btn { justify-self: start; }

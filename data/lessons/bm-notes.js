@@ -39,6 +39,10 @@ TT.bookNoteDefaults = Object.assign(TT.bookNoteDefaults || {}, {
         { en: "The road is closed for the time being.", ko: "그 길은 당분간 막혀 있어." }
       ]
     },
+    points: {
+      p1: { title: "for now의 위치", text: "for now는 맥락과 문장의 구성에 따라서 다양하게 위치할 수 있습니다. 위치가 달라지면 강조되는 부분이 달라질 뿐, 전반적인 내용이나 의미에는 차이가 없어요." },
+      further: { title: "기간을 바꿔 말하기", text: "한국어로 '오늘은' '오늘밤에는' '이번 주에는' '당분간은'이라고 하듯이, 영어도 마찬가지예요." }
+    },
     tip: {
       title: "for now와 right now는 달라요",
       text: "for now는 「임시로, 일단은」이라는 느낌이고, right now는 「지금 당장」처럼 서두르는 느낌이에요. for now는 문장 끝에 두는 것이 가장 자연스럽고, 강조하고 싶을 때는 For now, ~처럼 맨 앞에 둬요."

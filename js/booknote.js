@@ -49,15 +49,25 @@
   const toLines = (list) => (list || []).map((s) => `${s.sp ? s.sp + ": " : ""}${s.en}${s.ko ? "\n" + s.ko : ""}`).join("\n");
 
   // 단원의 핵심 표현(빨간 글씨): 단원 표현 틀의 영어 부분
-  function keysOf(item) {
+  function keysOf(item, note) {
     const en = String((item.lesson && item.lesson.pattern && item.lesson.pattern.en) || "");
-    return en.split(/\s*\/\s*/).map((k) => k.replace(/[가-힣()+~]/g, " ").replace(/\s+/g, " ").trim()).filter((k) => k.length > 2);
+    const fromPattern = en.split(/\s*\/\s*/).map((k) => k.replace(/[가-힣()+~]/g, " ").replace(/\s+/g, " ").trim()).filter((k) => k.length > 2);
+    // 노트에 적힌 강조 표현(keys)이 있으면 함께 씀 — 긴 것부터 칠해야 겹치지 않아요
+    const seen = new Set();
+    return ((note && note.keys) || []).concat(fromPattern)
+      .filter((k) => { const l = k.toLowerCase(); if (seen.has(l)) return false; seen.add(l); return true; })
+      .sort((a, b) => b.length - a.length);
   }
   function mark(text, keys) {
     let h = esc(text);
     keys.forEach((k) => {
-      const re = new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/'/g, "['’]"), "i");
-      h = h.replace(re, (m) => `<em>${m}</em>`);
+      const re = new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/'/g, "(?:['’]|&#39;|&#x27;)"), "i");
+      const parts = h.split(/(<em>.*?<\/em>)/);
+      let done = false;
+      h = parts.map((part) => {
+        if (done || part.startsWith("<em>")) return part;
+        return part.replace(re, (m) => { done = true; return `<em>${m}</em>`; });
+      }).join("");
     });
     return h;
   }
@@ -103,9 +113,12 @@
   }
   function status(msg) { const el = $("#bnStatus"); if (el) el.textContent = msg || "문장의 🔊로 하나씩 들을 수도 있어요"; }
 
+  // 아빠가 넣은 내용이 있으면 그것, 없으면 Claude의 「요약 노트」(data/lessons/bm-notes.js)
+  const noteOf = (vid) => store.bookNote(vid) || (TT.bookNoteDefaults && TT.bookNoteDefaults[vid]) || null;
+
   // ── 열고 닫기 ──
   function open(item, profile) {
-    B = { item, profile, note: store.bookNote(item.videoId), editing: false, list: [], playing: false, token: 0 };
+    B = { item, profile, note: noteOf(item.videoId), editing: false, list: [], playing: false, token: 0 };
     TT.app.show("booknote");
     render();
     pull(); // 곡 창고에서 최신 내용 받기(관리자 열쇠가 있을 때)
@@ -158,10 +171,11 @@
   }
 
   function view(item, note, unit) {
-    const keys = keysOf(item);
+    const keys = keysOf(item, note);
     const h = note.head || {};
     const stars = Math.max(1, Math.min(3, Number(h.stars) || 1));
-    let html = `<div class="bn-head">
+    let html = note.source === "summary" ? `<div class="bn-summary">📝 <b>요약 노트</b> — 책 글이 아니라 단원의 쓰임을 정리하고 예문을 새로 지은 노트예요. 책을 옆에 펴 두고 함께 보세요. ✎ 내용 넣기로 고치면 고친 내용이 남아요.</div>` : "";
+    html += `<div class="bn-head">
         ${h.topic ? `<div class="bn-topic">${esc(h.topic)}</div>` : ""}
         <div class="bn-unit"><div class="bn-badge"><span class="st">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</span><b>UNIT</b><span class="no">${esc(unit)}</span></div>
         <div>${h.en ? `<div class="bn-hen">${esc(h.en)}</div>` : ""}${h.ko ? `<div class="bn-hko">${esc(h.ko)}</div>` : ""}</div></div>
@@ -327,7 +341,7 @@
         if (!store.cloud().dirtyRepeat && (!rep[vid] || String(r.updatedAt || "") > String(rep[vid].updatedAt || ""))) rep[vid] = r;
       });
       store.saveBookRepeat(rep);
-      if (B && !B.editing) { B.note = store.bookNote(B.item.videoId); render(); }
+      if (B && !B.editing) { B.note = noteOf(B.item.videoId); render(); }
       syncText();
     } catch (e) {
       syncText(/모르는 요청/.test(e.message) ? "☁ 곡 창고 스크립트를 새로 배포해 주세요" : "☁ 받지 못했어요(이 기기 내용으로 보여요)");

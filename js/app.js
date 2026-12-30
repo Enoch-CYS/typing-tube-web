@@ -11,6 +11,7 @@
 
   // ── 화면 전환 ──
   function show(name) {
+    if (app.screen === "scribe" && name !== "scribe") TT.scribe.close();
     if (app.screen === "practice" && name !== "practice") TT.practice.close();
     if (app.screen === "maker" && name !== "maker") TT.maker.close();
     if (app.screen === "drill" && name !== "drill") TT.drill.close();
@@ -181,7 +182,7 @@
     const out = (it) => TT.songs.isHidden(it.videoId);
     const active = all.filter((it) => !out(it));
     // 교재 단원(lesson)은 Claude가 지은 문장이 목록 파일에 들어 있어 검수 없이 바로 공개됩니다.
-    const published = active.filter((it) => !!it.lesson || TT.songs.isPublished(it.song));
+    const published = active.filter((it) => !!it.lesson || !!it.verses || TT.songs.isPublished(it.song));
     const visible = isAdmin ? active.concat(all.filter(out)) : published;
     return { all, out, active, published, visible };
   }
@@ -195,7 +196,7 @@
   }
   // 세는 말: 노래(kind song)는 「곡」, 강의·영화(kind talk)는 「편」(영상), 교재(kind lesson)는 「단원」
   function unit(kind) {
-    return kind === "talk" ? { n: "편", w: "영상" } : kind === "lesson" ? { n: "단원", w: "단원" } : { n: "곡", w: "곡" };
+    return kind === "talk" ? { n: "편", w: "영상" } : kind === "lesson" ? { n: "단원", w: "단원" } : kind === "verses" ? { n: "일치", w: "분량" } : { n: "곡", w: "곡" };
   }
   const unitOfCat = (catId) => unit(TT.songs.catOf({ cat: catId }).kind);
 
@@ -294,12 +295,14 @@
     const items = visible.filter(inCat(app.cat));
     const hidden = active.filter(inCat(app.cat)).length - items.filter((it) => !out(it)).length; // 학생에게: 이 분류의 곧 열릴 곡 수
     const lessonCat = TT.songs.catOf({ cat: app.cat }).kind === "lesson";
-    $("#songsNote").textContent = lessonCat
+    const bibleCat = TT.songs.catOf({ cat: app.cat }).kind === "verses";
+    $("#songsNote").textContent = bibleCat ? TT.bibleApp.CREDIT : lessonCat
       ? "🔊 기기 음성이 문장과 질문을 읽어 줘요. 소리를 켜거나 이어폰을 써 주세요."
       : isAdmin
       ? `관리자에게는 검수 중이거나 줄 자료가 없는 ${u.w}도 보여요. 학생에게는 검수를 마친 ${u.w}만 보여요.`
       : hidden ? `곧 열릴 ${u.w} ${hidden}${u.n}이 준비 중이에요. 조금만 기다려 주세요!` : "";
-    $("#songGrid").classList.toggle("lesson-list", lessonCat);
+    $("#songGrid").classList.toggle("lesson-list", lessonCat || bibleCat);
+    if (bibleCat && items.length) { $("#songGrid").innerHTML = TT.bibleApp.listHtml(items, p); return; }
     if (lessonCat && items.length) { renderLessons(items, p); return; }
     if (!items.length) {
       $("#songGrid").innerHTML = isAdmin
@@ -413,6 +416,7 @@
   async function startSong(vid, opts = {}) {
     const meta = TT.songs.meta(vid);
     if (meta && meta.lesson) { if (!opts.replay) startLesson(meta, opts); return; }
+    if (meta && meta.verses) { if (!opts.replay) TT.bibleApp.start(meta, app.profile, opts); return; }
     const song = TT.songs.get(vid);
     const p = app.profile;
     const talk = TT.songs.kindOf(vid) === "talk";
@@ -508,8 +512,11 @@
       <strong class="cmp-now">${Number(now).toFixed(digits)}${unit}</strong>
       <span class="cmp-prev">${prev != null ? "지난번 " + Number(prev).toFixed(digits) + unit : "첫 기록"}</span>${diff}</div>`;
   }
-  function showDone({ song, profile, result, prev }) {
+  // onHome·onAgain: 필사 연습처럼 돌아갈 곳이 다른 화면이 넘겨줍니다(없으면 예전처럼 목록·같은 곡).
+  function showDone({ song, profile, result, prev, onHome, onAgain }) {
     app.lastDone = song.videoId;
+    app.doneHome = onHome || null;
+    app.doneAgain = onAgain || null;
     const pr = TT.praise.pick(result, prev, song.title);
     $("#dBadge").innerHTML = TT.praise.badge(pr.kind);
     $("#dTitle").textContent = `${pr.emoji} ${pr.title}`;
@@ -522,7 +529,7 @@
       `<div class="cmp-row"><span class="cmp-label">걸린 시간</span><strong class="cmp-now">${TT.ui.fmtDuration(result.seconds)}</strong><span class="cmp-prev">${result.lines}${result.unit || "줄"} 완주</span></div>`;
     // 교재 단원에는 「다시 듣기(노래에 맞춰 저절로 쳐짐)」가 없어요.
     $("#dReplay").hidden = !!song.lesson;
-    $("#dHome").textContent = song.lesson ? "단원 목록으로" : "곡 목록으로";
+    $("#dHome").textContent = onHome ? "목록으로" : song.lesson ? "단원 목록으로" : "곡 목록으로";
     const words = result.wrongWords;
     $("#dWords").innerHTML = words.length
       ? `<h3>다시 보면 좋은 단어</h3><div class="chips">${words.map((w) => {
@@ -695,8 +702,8 @@
       if (b) chooseCat(b.dataset.cat);
     });
     $("#backToCats").addEventListener("click", goCats);
-    $("#dHome").addEventListener("click", goSongs);
-    $("#dAgain").addEventListener("click", () => { if (app.lastDone) startSong(app.lastDone, { again: true }); });
+    $("#dHome").addEventListener("click", () => (app.doneHome ? app.doneHome() : goSongs()));
+    $("#dAgain").addEventListener("click", () => { if (app.doneAgain) app.doneAgain(); else if (app.lastDone) startSong(app.lastDone, { again: true }); });
     $("#dReplay").addEventListener("click", () => { if (app.lastDone) startSong(app.lastDone, { replay: true }); });
     $("#adminBack").addEventListener("click", () => (app.profile ? goSongs() : (renderProfiles(), show("profiles"))));
     $("#adminAddUser").addEventListener("click", addProfileFlow);
@@ -905,6 +912,7 @@
     initSetup();
     TT.practice.init();
     TT.drill.init();
+    TT.scribe.init();
     if (TT.booknote) TT.booknote.init();
     TT.maker.init();
     if (location.protocol === "file:") {

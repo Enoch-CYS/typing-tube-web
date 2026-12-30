@@ -85,6 +85,28 @@
     return a;
   }
 
+  // ── 조각 판(문답과 필사 연습이 함께 씀): 만들기 · 앞에서부터 몇 개 맞았나 · 틀린 뒤쪽 돌려보내기 ──
+  function makeTiles(words, decoys) {
+    let bank = shuffle(words.concat(decoys).map((w, k) => ({ id: k, w, used: false })));
+    // 우연히 정답 순서 그대로 섞이지 않게
+    if (bank.slice(0, words.length).map((t) => t.w).join(" ") === words.join(" ")) bank = bank.slice(1).concat(bank[0]);
+    return { answer: words, bank, placed: [], wrongFrom: -1, glow: -1 };
+  }
+  function matchedTiles(T) {
+    let k = 0;
+    while (k < T.answer.length && k < T.placed.length && norm(T.bank.find((x) => x.id === T.placed[k]).w) === norm(T.answer[k])) k++;
+    return k;
+  }
+  // 틀린 곳부터 뒤의 조각을 바구니로 돌려보냅니다(맞은 앞부분은 그대로). help면 다음에 올 조각을 반짝이고 돌려줍니다.
+  function giveBackTiles(T, k, help) {
+    T.placed.splice(k).forEach((id) => { const t = T.bank.find((x) => x.id === id); if (t) t.used = false; });
+    T.wrongFrom = -1;
+    if (!help) return null;
+    const t = T.bank.find((x) => !x.used && norm(x.w) === norm(T.answer[k])) || null;
+    T.glow = t ? t.id : -1;
+    return t;
+  }
+
   // ── 문제은행에서 고르기 ──
   // 따라 치기: 안 해 본 문장 → 가장 오래전에 한 문장 순으로 pick.follow개(rec.seen[문장] = 몇 번째 완주 때 했는지).
   // 문장에 난이도(lv 1 쉬움 · 2 보통 · 3 어려움)가 있으면 완주 횟수에 따라 단계를 올립니다(2026-11-27 결정).
@@ -265,11 +287,7 @@
     D.saidAt = -1;
     if (it.type === "qa") {
       D.phase = "tiles";
-      const words = tilesOf(it.en);
-      let bank = shuffle(words.concat(it.decoys).map((w, k) => ({ id: k, w, used: false })));
-      // 우연히 정답 순서 그대로 섞이지 않게
-      if (bank.slice(0, words.length).map((t) => t.w).join(" ") === words.join(" ")) bank = bank.slice(1).concat(bank[0]);
-      D.tiles = { answer: words, bank, placed: [], wrongFrom: -1, glow: -1 };
+      D.tiles = makeTiles(tilesOf(it.en), it.decoys);
       D.engine = null;
     } else {
       D.phase = "type";
@@ -348,9 +366,7 @@
   }
   function checkTiles() {
     const T = D.tiles;
-    const got = T.placed.map((id) => T.bank.find((x) => x.id === id).w);
-    let k = 0;
-    while (k < T.answer.length && norm(got[k]) === norm(T.answer[k])) k++;
+    const k = matchedTiles(T);
     if (k >= T.answer.length) {
       // 맞혔어요: 대답을 다른 목소리로 읽어 주고, 떠올려 치기로 넘어갑니다.
       D.busy = true;
@@ -378,16 +394,9 @@
     clearTimeout(D.nextTimer);
     D.nextTimer = setTimeout(() => {
       if (!D || !D.tiles) return;
-      // 틀린 곳부터 뒤의 조각을 바구니로 돌려보냅니다(맞은 앞부분은 그대로).
-      T.placed.splice(k).forEach((id) => { const t = T.bank.find((x) => x.id === id); if (t) t.used = false; });
-      T.wrongFrom = -1;
       // 두 번 넘게 틀리면 다음에 올 조각을 반짝여 알려 줍니다.
-      if (D.tries >= 2) {
-        const want = norm(T.answer[k]);
-        const t = T.bank.find((x) => !x.used && norm(x.w) === want);
-        T.glow = t ? t.id : -1;
-        if (t) hint(`반짝이는 조각 ‘${t.w}’가 ${k + 1}번째예요.`, "help");
-      }
+      const t = giveBackTiles(T, k, D.tries >= 2);
+      if (t) hint(`반짝이는 조각 ‘${t.w}’가 ${k + 1}번째예요.`, "help");
       D.busy = false;
       renderTiles();
       focusInput();
@@ -844,5 +853,7 @@
     setInterval(() => { if (D && D.started && TT.app.screen() === "drill") renderStats(); }, 500);
   }
 
-  TT.drill = { init, open, close, exit, isOpen: () => !!D, tilesOf, itemsOf, choosePicks, voiceOk: () => speech.ok };  // tilesOf·itemsOf·choosePicks: 시험용
+  TT.drill = { init, open, close, exit, isOpen: () => !!D, tilesOf, itemsOf, choosePicks, voiceOk: () => speech.ok,
+    // 필사 연습(scribe.js)이 함께 쓰는 것
+    voice: () => { loadVoices(); return pickVoice(); }, tiles: { make: makeTiles, matched: matchedTiles, giveBack: giveBackTiles } };  // tilesOf·itemsOf·choosePicks: 시험용
 })();

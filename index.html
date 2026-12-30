@@ -209,6 +209,49 @@
       </div>
     </section>
 
+    <!-- 4-4. 필사 연습(영어 성경·영어 필사): 듣고 치기 → 한글 보기 → 단어 카드 → 정리 → 떠올려 치기 -->
+    <section data-screen="scribe" class="screen practice" hidden>
+      <div class="practice-head">
+        <button id="scExit" type="button" class="btn ghost small">← 그만하기</button>
+        <div class="p-title"><strong id="scTitle"></strong><span id="scSubTitle"></span></div>
+        <span id="scStatus" class="status-pill"></span>
+      </div>
+      <div id="scStartCard" class="card sc-start">
+        <p id="scStartNote"></p>
+        <button id="scStart" type="button" class="btn primary big">▶ 시작</button>
+      </div>
+      <div id="scWork" hidden>
+        <div id="scCard" class="sc-card" aria-live="polite"></div>
+        <div class="row center"><button id="scNext" type="button" class="btn primary big" hidden></button></div>
+        <div id="scCaption" class="caption-area">
+          <div id="scSub" class="lesson-sub"></div>
+          <div id="scLine" class="caption-line"></div>
+          <div id="scBank" class="tile-bank" hidden></div>
+        </div>
+        <div id="scTypeBox" class="type-box multi blurred">
+          <div class="typed-wrap"><span id="scTyped" class="typed"></span><span class="caret"></span><span id="scWrong" class="wrong-key"></span></div>
+          <input id="scInput" class="type-input" type="password" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" aria-label="타자 입력란">
+          <span class="blur-note">여기를 누르고 쳐요</span>
+        </div>
+        <p id="scHint" class="type-hint" aria-live="polite"></p>
+        <div class="stats-bar">
+          <div class="stat score"><span class="stat-label">정확도</span><strong id="scAcc">–</strong></div>
+          <div class="stat score"><span class="stat-label">WPM</span><strong id="scWpm">–</strong></div>
+          <div class="stat grow">
+            <span class="stat-label">진행 <b id="scProg">0 / 0</b> <span id="scUnit"></span></span>
+            <div class="bar"><i id="scBar"></i></div>
+          </div>
+          <div class="tools">
+            <button id="scSay" type="button" class="btn tool">🔊 다시 듣기</button>
+            <button id="scSayAll" type="button" class="btn tool" hidden>🔊 전체 듣기</button>
+            <button id="scReveal" type="button" class="btn tool" hidden>💡 정답 보기</button>
+            <button id="scStrict" type="button" class="btn tool">채점: 너그럽게</button>
+          </div>
+        </div>
+      </div>
+      <p id="scCredit" class="sc-credit"></p>
+    </section>
+
     <!-- 5. 완료 -->
     <!-- 4-3. 교재 노트(관리자만): 책 쪽 짜임 틀 + 아빠가 넣은 내용. 내용은 이 기기·곡 창고에만 -->
     <section data-screen="booknote" class="screen narrow" hidden>
@@ -410,6 +453,7 @@
   <script src="data/lessons/bm-ch7.js"></script>
   <script src="data/lessons/bm-ch8.js"></script>
   <script src="data/lessons/bm-notes.js"></script>
+  <script src="data/bible/mt05.js"></script>
   <script src="data/dict.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/storage.js"></script>
@@ -419,6 +463,8 @@
   <script src="js/praise.js"></script>
   <script src="js/practice.js"></script>
   <script src="js/drill.js"></script>
+  <script src="js/scribe.js"></script>
+  <script src="js/bible.js"></script>
   <script src="js/booknote.js"></script>
   <script src="js/maker.js"></script>
   <script src="js/app.js"></script>

@@ -680,3 +680,39 @@ body[data-view="drill"] main { padding-top: 12px; padding-bottom: 16px; }
 .bn-dia-title { margin: 8px 2px 0; font-size: 14px; color: var(--ink-soft); font-weight: 700; }
 .bn-diarow { display: grid; gap: 6px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
 .bn-diarow .row { justify-content: space-between; align-items: center; }
+
+/* ── 필사 연습(영어 성경·영어 필사) ── */
+body[data-view="scribe"] main { padding-top: 12px; padding-bottom: 16px; }
+.sc-start { display: grid; justify-items: center; gap: 14px; max-width: 760px; margin: 0 auto; padding: 32px 18px; text-align: center; font-size: 1.1rem; line-height: 1.6; }
+.sc-start p { margin: 0; }
+.sc-card { display: grid; gap: 12px; max-width: 900px; margin: 0 auto 12px; padding: 14px 18px 16px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); }
+.sc-card p { margin: 0; }
+.sc-card .lc-main { min-height: 64px; }
+.sc-en { font-family: var(--font-en); font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 600; line-height: 1.5; }
+.sc-ko { font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 600; line-height: 1.6; word-break: keep-all; }
+.sc-easy { padding: 10px 14px; border-left: 5px solid var(--cursor); border-radius: 10px; background: var(--surface); line-height: 1.6; word-break: keep-all; }
+.sc-easy b { color: var(--ko); margin-right: 6px; }
+.sc-full { font-family: var(--font-en); font-size: 1.05rem; line-height: 1.6; color: var(--muted); }
+.sc-full .now { color: var(--ink); font-weight: 600; background: var(--cursor-soft); border-radius: 6px; padding: 1px 4px; }
+.sc-full .past { color: var(--ink-soft); }
+.sc-prev { font-family: var(--font-en); color: var(--ink-soft); }
+.sc-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sc-notes li { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.sc-notes b { font-family: var(--font-en); color: var(--accent); }
+.sc-w { display: inline-block; white-space: nowrap; }
+.sc-credit { margin: 14px 0 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+.sc-credit:empty { display: none; }
+#scWork > .row.center { margin: 0 0 12px; }
+#scTypeBox[hidden], #scCaption[hidden] { display: none; }
+/* 여러 줄로 늘어나는 입력란 */
+.type-box.multi { height: auto; min-height: 64px; padding-top: 12px; padding-bottom: 12px; }
+.type-box.multi .typed-wrap { display: block; overflow: visible; white-space: normal; line-height: 1.45; text-align: left; }
+.type-box.multi .typed { white-space: pre-wrap; overflow-wrap: anywhere; }
+.type-box.multi .caret { height: 1.1em; vertical-align: text-bottom; }
+[data-screen="scribe"] .caption-line { min-height: 1.4em; }
+.type-box.multi:has(.typed:not(:empty)) .blur-note { display: none; } /* 친 글자와 겹치지 않게 */
+@media (max-width: 480px) { /* 「마태복음 5:21~26」이 잘리지 않게 두 줄로 */
+  #scTitle { display: block; white-space: normal; overflow: visible; font-size: 0.95rem; line-height: 1.25; word-break: keep-all; }
+  #scSubTitle { display: none; }
+}
+.bible-row .unit-main strong { word-break: keep-all; }

@@ -27,13 +27,29 @@
   }
 
   // 목록: 맨 위 「이어서 할 분량」 + 장별 하루치 줄(장은 접어 두고, 지금 할 장만 펼침)
+  // 책이 둘 이상이면 맨 위에 책 고르는 단추를 두고 고른 책만 보여 줍니다(사용자마다 bibleBook으로 기억).
+  const books = [];
+  (TT.bible || []).forEach((c) => { if (!books.some((b) => b.code === c.code)) books.push({ code: c.code, name: c.book }); });
+  const bookOf = (p) => (books.find((b) => b.code === p.bibleBook) || books[0] || {}).code;
+  $("#songGrid").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-bible-book]");
+    const p = TT.app.profile();
+    if (!b || !p || b.dataset.bibleBook === bookOf(p)) return;
+    p.bibleBook = b.dataset.bibleBook;
+    TT.store.updateProfile(p.id, { bibleBook: p.bibleBook });
+    TT.app.goSongs();
+    const now = $("#songGrid [data-bible-book][aria-pressed=true]");
+    if (now) now.focus();
+  });
   const openCh = new Set();
   let lastCh = ""; // 지금 할 장이 바뀌면 그 장을 펼쳐 줌
   $("#songGrid").addEventListener("toggle", (e) => {
     const d = e.target.closest && e.target.closest("[data-bible-ch]");
     if (d) openCh[d.open ? "add" : "delete"](d.dataset.bibleCh);
   }, true);
-  function listHtml(items, p) {
+  function listHtml(all, p) {
+    const code = bookOf(p);
+    const items = all.filter((it) => it.chapter.code === code);
     const byDate = (a, b) => String((recOf(p, a) || {}).lastDate || "").localeCompare(String((recOf(p, b) || {}).lastDate || ""));
     const go = items.filter((it) => going(recOf(p, it))).sort(byDate).pop();
     const fresh = items.find((it) => !done(recOf(p, it)));
@@ -42,7 +58,11 @@
     const st = state(next, recOf(p, next));
     const key = (c) => `${c.code}${c.no}`;
     if (lastCh !== key(next.chapter)) openCh.add((lastCh = key(next.chapter)));
-    let html = `
+    let html = books.length < 2 ? "" : `<div class="bible-books" role="group" aria-label="책 고르기">${books.map((b) => {
+      const mine = all.filter((it) => it.chapter.code === b.code);
+      return `<button type="button" class="bible-book" data-bible-book="${b.code}" aria-pressed="${b.code === code}"><b>${esc(b.name)}</b><small>완주 ${mine.filter((it) => done(recOf(p, it))).length} / ${mine.length}일치</small></button>`;
+    }).join("")}</div>`;
+    html += `
       <button type="button" class="song-card lesson-next" data-vid="${esc(next.videoId)}">
         <span class="thumb lesson-thumb"><b>${esc(next.title.replace(/^\S+ /, ""))}</b><small>${esc(next.chapter.book)}</small></span>
         <span class="song-body">

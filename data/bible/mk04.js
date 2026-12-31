@@ -1,0 +1,51 @@
+// 📖 영어 성경 — 마가복음 4장. docs/자료/영어성경/만들기.py 가 만든 파일입니다(본문을 손으로 고치지 않기).
+// 영문: Berean Standard Bible(퍼블릭 도메인) · 한글 ko: 성경전서 개역한글판, 대한성서공회(한 글자도 고치지 않음)
+// easy(쉬운 풀이)·notes(숙어)는 새로 쓴 글이며 윤석 님이 확인한 것만 넣습니다.
+window.TT = window.TT || {};
+(TT.bible = TT.bible || []).push({
+  code: "mk", book: "마가복음", no: 4,
+  days: [{"from": 1, "to": 9, "title": "씨 뿌리는 사람 비유"}, {"from": 10, "to": 20, "title": "씨 뿌리는 비유의 뜻"}, {"from": 21, "to": 34, "title": "등불과 겨자씨 비유"}, {"from": 35, "to": 41, "title": "풍랑을 잔잔케 하심"}],
+  verses: [
+    {"v": 1, "en": "Once again Jesus began to teach beside the sea, and such a large crowd gathered around Him that He got into a boat and sat in it, while all the people crowded along the shore.", "ko": "예수께서 다시 바닷가에서 가르치시니 큰 무리가 모여 들거늘 예수께서 배에 올라 바다에 떠 앉으시고 온 무리는 바다 곁 육지에 있더라"},
+    {"v": 2, "en": "And He taught them many things in parables, and in His teaching He said,", "ko": "이에 예수께서 여러가지를 비유로 가르치시니 그 가르치시는 중에 저희에게 이르시되"},
+    {"v": 3, "en": "“Listen! A farmer went out to sow his seed.", "ko": "들으라 씨를 뿌리는 자가 뿌리러 나가서"},
+    {"v": 4, "en": "And as he was sowing, some seed fell along the path, and the birds came and devoured it.", "ko": "뿌릴쌔 더러는 길 가에 떨어지매 새들이 와서 먹어 버렸고"},
+    {"v": 5, "en": "Some fell on rocky ground, where it did not have much soil. It sprang up quickly because the soil was shallow.", "ko": "더러는 흙이 얇은 돌밭에 떨어지매 흙이 깊지 아니하므로 곧 싹이 나오나"},
+    {"v": 6, "en": "But when the sun rose, the seedlings were scorched, and they withered because they had no root.", "ko": "해가 돋은 후에 타져서 뿌리가 없으므로 말랐고"},
+    {"v": 7, "en": "Other seed fell among thorns, which grew up and choked the seedlings, and they yielded no crop.", "ko": "더러는 가시떨기에 떨어지매 가시가 자라 기운을 막으므로 결실치 못하였고"},
+    {"v": 8, "en": "Still other seed fell on good soil, where it sprouted, grew up, and produced a crop—one bearing thirtyfold, another sixtyfold, and another a hundredfold.”", "ko": "더러는 좋은 땅에 떨어지매 자라 무성하여 결실하였으니 삼십배와 육십배와 백배가 되었느니라 하시고"},
+    {"v": 9, "en": "Then Jesus said, “He who has ears to hear, let him hear.”", "ko": "또 이르시되 들을 귀 있는 자는 들으라 하시니라"},
+    {"v": 10, "en": "As soon as Jesus was alone with the Twelve and those around Him, they asked Him about the parable.", "ko": "예수께서 홀로 계실 때에 함께한 사람들이 열 두 제자로 더불어 그 비유들을 묻자오니"},
+    {"v": 11, "en": "He replied, “The mystery of the kingdom of God has been given to you, but to those on the outside everything is expressed in parables,", "ko": "이르시되 하나님 나라의 비밀을 너희에게는 주었으나 외인에게는 모든 것을 비유로 하나니"},
+    {"v": 12, "en": "so that, ‘they may be ever seeing but never perceiving, and ever hearing but never understanding; otherwise they might turn and be forgiven.’”", "ko": "이는 저희로 보기는 보아도 알지 못하며 듣기는 들어도 깨닫지 못하게 하여 돌이켜 죄 사함을 얻지 못하게 하려 함이니라 하시고"},
+    {"v": 13, "en": "Then Jesus said to them, “Do you not understand this parable? Then how will you understand any of the parables?", "ko": "또 가라사대 너희가 이 비유를 알지 못할찐대 어떻게 모든 비유를 알겠느뇨"},
+    {"v": 14, "en": "The farmer sows the word.", "ko": "뿌리는 자는 말씀을 뿌리는 것이라"},
+    {"v": 15, "en": "Some are like the seeds along the path, where the word is sown. As soon as they hear it, Satan comes and takes away the word that was sown in them.", "ko": "말씀이 길 가에 뿌리웠다는 것은 이들이니 곧 말씀을 들었을 때에 사단이 즉시 와서 저희에게 뿌리운 말씀을 빼앗는 것이요"},
+    {"v": 16, "en": "Some are like the seeds sown on rocky ground. They hear the word and at once receive it with joy.", "ko": "또 이와 같이 돌밭에 뿌리웠다는 것은 이들이니 곧 말씀을 들을 때에 즉시 기쁨으로 받으나"},
+    {"v": 17, "en": "But they themselves have no root, and they remain for only a season. When trouble or persecution comes because of the word, they quickly fall away.", "ko": "그 속에 뿌리가 없어 잠간 견디다가 말씀을 인하여 환난이나 핍박이 일어나는 때에는 곧 넘어지는 자요"},
+    {"v": 18, "en": "Others are like the seeds sown among the thorns. They hear the word,", "ko": "또 어떤이는 가시떨기에 뿌리우는 자니 이들은 말씀을 듣되"},
+    {"v": 19, "en": "but the worries of this life, the deceitfulness of wealth, and the desire for other things come in and choke the word, and it becomes unfruitful.", "ko": "세상의 염려와 재리의 유혹과 기타 욕심이 들어와 말씀을 막아 결실치 못하게 되는 자요"},
+    {"v": 20, "en": "Still others are like the seeds sown on good soil. They hear the word, receive it, and produce a crop—thirtyfold, sixtyfold, or a hundredfold.”", "ko": "좋은 땅에 뿌리웠다는 것은 곧 말씀을 듣고 받아 삼십배와 육십배와 백배의 결실을 하는 자니라"},
+    {"v": 21, "en": "Jesus also said to them, “Does anyone bring in a lamp to put it under a basket or under a bed? Doesn’t he set it on a stand?", "ko": "또 저희에게 이르시되 사람이 등불을 가져오는 것은 말 아래나 평상 아래나 두려 함이냐 등경 위에 두려 함이 아니냐"},
+    {"v": 22, "en": "For there is nothing hidden that will not be disclosed, and nothing concealed that will not be brought to light.", "ko": "드러내려 하지 않고는 숨긴 것이 없고 나타내려 하지 않고는 감추인 것이 없느니라"},
+    {"v": 23, "en": "If anyone has ears to hear, let him hear.”", "ko": "들을 귀 있는 자는 들으라"},
+    {"v": 24, "en": "He went on to say, “Pay attention to what you hear. With the measure you use, it will be measured to you, and even more will be added to you.", "ko": "또 가라사대 너희가 무엇을 듣는가 스스로 삼가라 너희의 헤아리는 그 헤아림으로 너희가 헤아림을 받을 것이요 또 더 받으리니"},
+    {"v": 25, "en": "For whoever has will be given more. But whoever does not have, even what he has will be taken away from him.”", "ko": "있는 자는 받을 것이요 없는 자는 그 있는 것까지 빼앗기리라"},
+    {"v": 26, "en": "Jesus also said, “The kingdom of God is like a man who scatters seed on the ground.", "ko": "또 가라사대 하나님의 나라는 사람이 씨를 땅에 뿌림과 같으니"},
+    {"v": 27, "en": "Night and day he sleeps and wakes, and the seed sprouts and grows, though he knows not how.", "ko": "저가 밤낮 자고 깨고 하는 중에 씨가 나서 자라되 그 어떻게 된 것을 알지 못하느니라"},
+    {"v": 28, "en": "All by itself the earth produces a crop—first the stalk, then the head, then grain that ripens within.", "ko": "땅이 스스로 열매를 맺되 처음에는 싹이요 다음에는 이삭이요 그 다음에는 이삭에 충실한 곡식이라"},
+    {"v": 29, "en": "And as soon as the grain is ripe, he swings the sickle, because the harvest has come.”", "ko": "열매가 익으면 곧 낫을 대나니 이는 추수 때가 이르렀음이니라"},
+    {"v": 30, "en": "Then He asked, “To what can we compare the kingdom of God? With what parable shall we present it?", "ko": "또 가라사대 우리가 하나님의 나라를 어떻게 비하며 또 무슨 비유로 나타낼꼬"},
+    {"v": 31, "en": "It is like a mustard seed, which is the smallest of all seeds sown upon the earth.", "ko": "겨자씨 한 알과 같으니 땅에 심길 때에는 땅위의 모든 씨보다 작은 것이로되"},
+    {"v": 32, "en": "But after it is planted, it grows to be the largest of all garden plants and puts forth great branches, so that the birds of the air nest in its shade.”", "ko": "심긴 후에는 자라서 모든 나물보다 커지며 큰 가지를 내니 공중의 새들이 그 그늘에 깃들일 만큼 되느니라"},
+    {"v": 33, "en": "With many such parables Jesus spoke the word to them, to the extent that they could understand.", "ko": "예수께서 이러한 많은 비유로 저희가 알아 들을 수 있는대로 말씀을 가르치시되"},
+    {"v": 34, "en": "He did not tell them anything without using a parable. But privately He explained everything to His own disciples.", "ko": "비유가 아니면 말씀하지 아니하시고 다만 혼자 계실 때에 그 제자들에게 모든 것을 해석하시더라"},
+    {"v": 35, "en": "When that evening came, He said to His disciples, “Let us cross to the other side.”", "ko": "그날 저물 때에 제자들에게 이르시되 우리가 저편으로 건너가자 하시니"},
+    {"v": 36, "en": "After they had dismissed the crowd, they took Jesus with them, since He was already in the boat. And there were other boats with Him.", "ko": "저희가 무리를 떠나 예수를 배에 계신 그대로 모시고 가매 다른 배들도 함께 하더니"},
+    {"v": 37, "en": "Soon a violent windstorm came up, and the waves were breaking over the boat, so that it was being swamped.", "ko": "큰 광풍이 일어나며 물결이 부딪혀 배에 들어와 배에 가득하게 되었더라"},
+    {"v": 38, "en": "But Jesus was in the stern, sleeping on the cushion. So they woke Him and said, “Teacher, don’t You care that we are perishing?”", "ko": "예수께서는 고물에서 베개를 베시고 주무시더니 제자들이 깨우며 가로되 선생님이여 우리의 죽게 된것을 돌아보지 아니하시나이까 하니"},
+    {"v": 39, "en": "Then Jesus got up and rebuked the wind and the sea. “Silence!” He commanded. “Be still!” And the wind died down, and it was perfectly calm.", "ko": "예수께서 깨어 바람을 꾸짖으시며 바다더러 이르시되 잠잠하라 고요하라 하시니 바람이 그치고 아주 잔잔하여지더라"},
+    {"v": 40, "en": "“Why are you so afraid?” He asked. “Do you still have no faith?”", "ko": "이에 제자들에게 이르시되 어찌하여 이렇게 무서워하느냐 너희가 어찌 믿음이 없느냐 하시니"},
+    {"v": 41, "en": "Overwhelmed with fear, they asked one another, “Who is this, that even the wind and the sea obey Him?”", "ko": "저희가 심히 두려워하여 서로 말하되 저가 뉘기에 바람과 바다라도 순종하는고 하였더라"}
+  ]
+});

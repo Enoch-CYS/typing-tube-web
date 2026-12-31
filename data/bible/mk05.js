@@ -1,0 +1,53 @@
+// 📖 영어 성경 — 마가복음 5장. docs/자료/영어성경/만들기.py 가 만든 파일입니다(본문을 손으로 고치지 않기).
+// 영문: Berean Standard Bible(퍼블릭 도메인) · 한글 ko: 성경전서 개역한글판, 대한성서공회(한 글자도 고치지 않음)
+// easy(쉬운 풀이)·notes(숙어)는 새로 쓴 글이며 윤석 님이 확인한 것만 넣습니다.
+window.TT = window.TT || {};
+(TT.bible = TT.bible || []).push({
+  code: "mk", book: "마가복음", no: 5,
+  days: [{"from": 1, "to": 10, "title": "무덤 사이에 살던 사람"}, {"from": 11, "to": 20, "title": "온전하여진 사람"}, {"from": 21, "to": 34, "title": "옷자락을 만진 여인"}, {"from": 35, "to": 43, "title": "일어나라, 소녀야"}],
+  verses: [
+    {"v": 1, "en": "On the other side of the sea, they arrived in the region of the Gerasenes.", "ko": "예수께서 바다 건너편 거라사인의 지방에 이르러"},
+    {"v": 2, "en": "As soon as Jesus got out of the boat, He was met by a man with an unclean spirit, who was coming from the tombs.", "ko": "배에서 나오시매 곧 더러운 귀신 들린 사람이 무덤 사이에서 나와 예수를 만나다"},
+    {"v": 3, "en": "This man had been living in the tombs and could no longer be restrained, even with chains.", "ko": "그 사람은 무덤 사이에 거처하는데 이제는 아무나 쇠사슬로도 맬 수 없게 되었으니"},
+    {"v": 4, "en": "Though he was often bound with chains and shackles, he had broken the chains and shattered the shackles. Now there was no one with the strength to subdue him.", "ko": "이는 여러번 고랑과 쇠사슬에 매였어도 쇠사슬을 끊고 고랑을 깨뜨렸음이러라 그리하여 아무도 저를 제어할 힘이 없는지라"},
+    {"v": 5, "en": "Night and day in the tombs and in the mountains he kept crying out and cutting himself with stones.", "ko": "밤낮 무덤 사이에서나 산에서나 늘 소리지르며 돌로 제 몸을 상하고 있었더라"},
+    {"v": 6, "en": "When the man saw Jesus from a distance, he ran and fell on his knees before Him.", "ko": "그가 멀리서 예수를 보고 달려와 절하며"},
+    {"v": 7, "en": "And he shouted in a loud voice, “What do You want with me, Jesus, Son of the Most High God? I beg You before God not to torture me!”", "ko": "큰 소리로 부르짖어 가로되 지극히 높으신 하나님의 아들 예수여 나와 당신과 무슨 상관이 있나이까 원컨대 하나님 앞에 맹세하고 나를 괴롭게 마옵소서 하니"},
+    {"v": 8, "en": "For Jesus had already declared, “Come out of this man, you unclean spirit!”", "ko": "이는 예수께서 이미 저에게 이르시기를 더러운 귀신아 그 사람에게서 나오라 하셨음이라"},
+    {"v": 9, "en": "“What is your name?” Jesus asked. “My name is Legion,” he replied, “for we are many.”", "ko": "이에 물으시되 네 이름이 무엇이냐 가로되 내 이름은 군대니 우리가 많음이니이다 하고"},
+    {"v": 10, "en": "And he begged Jesus repeatedly not to send them out of that region.", "ko": "자기를 이 지방에서 내어 보내지 마시기를 간절히 구하더니"},
+    {"v": 11, "en": "There on the nearby hillside a large herd of pigs was feeding.", "ko": "마침 거기 돼지의 큰 떼가 산 곁에서 먹고 있는지라"},
+    {"v": 12, "en": "So the demons begged Jesus, “Send us to the pigs, so that we may enter them.”", "ko": "이에 간구하여 가로되 우리를 돼지에게로 보내어 들어가게 하소서 하니"},
+    {"v": 13, "en": "He gave them permission, and the unclean spirits came out and went into the pigs, and the herd of about two thousand rushed down the steep bank into the sea and drowned in the water.", "ko": "허락하신대 더러운 귀신들이 나와서 돼지에게로 들어가니 거의 이천 마리 되는 떼가 바다를 향하여 비탈로 내리달아 바다에서 몰사하거늘"},
+    {"v": 14, "en": "Those tending the pigs ran off and reported this in the town and countryside, and the people went out to see what had happened.", "ko": "치던 자들이 도망하여 읍내와 촌에 고하니 사람들이 그 어떻게 된것을 보러 와서"},
+    {"v": 15, "en": "When they came to Jesus, they saw the man who had been possessed by the legion of demons sitting there, clothed and in his right mind; and they were afraid.", "ko": "예수께 이르러 그 귀신 들렸던 자 곧 군대 지폈던 자가 옷을 입고 정신이 온전하여 앉은 것을 보고 두려워하더라"},
+    {"v": 16, "en": "Those who had seen it described what had happened to the demon-possessed man and also to the pigs.", "ko": "이에 귀신 들렸던 자의 당한 것과 돼지의 일을 본 자들이 저에게 고하매"},
+    {"v": 17, "en": "And the people began to beg Jesus to leave their region.", "ko": "저희가 예수께 그 지경에서 떠나시기를 간구하더라"},
+    {"v": 18, "en": "As He was getting into the boat, the man who had been possessed by the demons begged to go with Him.", "ko": "예수께서 배에 오르실 때에 귀신 들렸던 사람이 함께 있기를 간구하였으나"},
+    {"v": 19, "en": "But Jesus would not allow him. “Go home to your own people,” He said, “and tell them how much the Lord has done for you, and what mercy He has shown you.”", "ko": "허락지 아니하시고 저에게 이르시되 집으로 돌아가 주께서 네게 어떻게 큰 일을 행하사 너를 불쌍히 여기신 것을 네 친속에게 고하라 하신대"},
+    {"v": 20, "en": "So the man went away and began to proclaim throughout the Decapolis how much Jesus had done for him. And everyone was amazed.", "ko": "그가 가서 예수께서 자기에게 어떻게 큰 일 행하신 것을 데가볼리에 전파하니 모든 사람이 기이히 여기더라"},
+    {"v": 21, "en": "When Jesus had again crossed by boat to the other side, a large crowd gathered around Him beside the sea.", "ko": "예수께서 배를 타시고 다시 저편으로 건너 가시매 큰 무리가 그에게로 모이거늘 이에 바닷가에 계시더니"},
+    {"v": 22, "en": "A synagogue leader named Jairus arrived, and seeing Jesus, he fell at His feet", "ko": "회당장 중 하나인 야이로라 하는 이가 와서 예수를 보고 발 아래 엎드리어"},
+    {"v": 23, "en": "and pleaded with Him urgently, “My little daughter is near death. Please come and place Your hands on her, so that she will be healed and live.”", "ko": "많이 간구하여 가로되 내 어린 딸이 죽게 되었사오니 오셔서 그 위에 손을 얹으사 그로 구원을 얻어 살게 하소서 하거늘"},
+    {"v": 24, "en": "So Jesus went with him, and a large crowd followed and pressed around Him.", "ko": "이에 그와 함께 가실쌔 큰 무리가 따라가며 에워싸 밀더라"},
+    {"v": 25, "en": "And a woman was there who had suffered from bleeding for twelve years.", "ko": "열 두 해를 혈루증으로 앓는 한 여자가 있어"},
+    {"v": 26, "en": "She had borne much agony under the care of many physicians and had spent all she had, but to no avail. Instead, her condition had only grown worse.", "ko": "많은 의원에게 많은 괴로움을 받았고 있던 것도 다 허비하였으되 아무 효험이 없고 도리어 더 중하여졌던 차에"},
+    {"v": 27, "en": "When the woman heard about Jesus, she came up through the crowd behind Him and touched His cloak.", "ko": "예수의 소문을 듣고 무리 가운데 섞여 뒤로 와서 그의 옷에 손을 대니"},
+    {"v": 28, "en": "For she kept saying, “If only I touch His garments, I will be healed.”", "ko": "이는 내가 그의 옷에만 손을 대어도 구원을 얻으리라 함일러라"},
+    {"v": 29, "en": "Immediately her bleeding stopped, and she sensed in her body that she was healed of her affliction.", "ko": "이에 그의 혈루 근원이 곧 마르매 병이 나은 줄을 몸에 깨달으니라"},
+    {"v": 30, "en": "At once Jesus was aware that power had gone out from Him. Turning to the crowd, He asked, “Who touched My garments?”", "ko": "예수께서 그 능력이 자기에게서 나간 줄을 곧 스스로 아시고 무리 가운데서 돌이켜 말씀하시되 누가 내 옷에 손을 대었느냐 하시니"},
+    {"v": 31, "en": "His disciples answered, “You can see the crowd pressing in on You, and yet You ask, ‘Who touched Me?’”", "ko": "제자들이 여짜오되 무리가 에워싸 미는 것을 보시며 누가 내게 손을 대었느냐 물으시나이까 하되"},
+    {"v": 32, "en": "But He kept looking around to see who had done this.", "ko": "예수께서 이 일 행한 여자를 보려고 둘러 보시니"},
+    {"v": 33, "en": "Then the woman, knowing what had happened to her, came and fell down before Him trembling in fear, and she told Him the whole truth.", "ko": "여자가 제게 이루어진 일을 알고 두려워하여 떨며 와서 그 앞에 엎드려 모든 사실을 여짜온대"},
+    {"v": 34, "en": "“Daughter,” said Jesus, “your faith has healed you. Go in peace and be free of your affliction.”", "ko": "예수께서 가라사대 딸아 네 믿음이 너를 구원하였으니 평안히 가라 네 병에서 놓여 건강할찌어다"},
+    {"v": 35, "en": "While He was still speaking, messengers from the house of Jairus arrived and said, “Your daughter is dead; why bother the Teacher anymore?”", "ko": "아직 말씀하실 때에 회당장의 집에서 사람들이 와서 가로되 당신의 딸이 죽었나이다 어찌하여 선생을 더 괴롭게 하나이까"},
+    {"v": 36, "en": "But Jesus overheard their conversation and said to Jairus, “Do not be afraid; just believe.”", "ko": "예수께서 그 하는 말을 곁에서 들으시고 회당장에게 이르시되 두려워 말고 믿기만 하라 하시고"},
+    {"v": 37, "en": "And He did not allow anyone to accompany Him except Peter, James, and John the brother of James.", "ko": "베드로와 야고보와 야고보의 형제 요한 외에 아무도 따라옴을 허치 아니하시고"},
+    {"v": 38, "en": "When they arrived at the house of the synagogue leader, Jesus saw the commotion and the people weeping and wailing loudly.", "ko": "회당장의 집에 함께 가사 훤화함과 사람들의 울며 심히 통곡함을 보시고"},
+    {"v": 39, "en": "He went inside and asked, “Why all this commotion and weeping? The child is not dead, but asleep.”", "ko": "들어가서 저희에게 이르시되 너희가 어찌하여 훤화하며 우느냐 이 아이가 죽은 것이 아니라 잔다 하시니"},
+    {"v": 40, "en": "And they laughed at Him. After He had put them all outside, He took the child’s father and mother and His own companions, and went in to see the child.", "ko": "저희가 비웃더라 예수께서 저희를 다 내어보내신 후에 아이의 부모와 또 자기와 함께한 자들을 데리시고 아이 있는 곳에 들어가사"},
+    {"v": 41, "en": "Taking her by the hand, Jesus said, “Talitha koum!” which means, “Little girl, I say to you, get up!”", "ko": "그 아이의 손을 잡고 가라사대 달리다굼 하시니 번역하면 곧 소녀야 내가 네게 말하노니 일어나라 하심이라"},
+    {"v": 42, "en": "Immediately the girl got up and began to walk around. She was twelve years old, and at once they were utterly astounded.", "ko": "소녀가 곧 일어나서 걸으니 나이 열 두살이라 사람들이 곧 크게 놀라고 놀라거늘"},
+    {"v": 43, "en": "Then Jesus gave strict orders that no one should know about this, and He told them to give her something to eat.", "ko": "예수께서 이 일을 아무도 알지 못하게 하라고 저희를 많이 경계하시고 이에 소녀에게 먹을 것을 주라 하시니라"}
+  ]
+});

@@ -115,8 +115,57 @@
     if (!S) return;
     S.readToken = (S.readToken || 0) + 1;
     clearTimeout(S.readTimer);
+    clearTimeout(S.wordTimer);
+    S.wordOn = false; S.nextWord = null; S.afterWord = null;
     if (canSpeak()) speechSynthesis.cancel();
     S.speaking = false;
+  }
+
+  // ── 낱말 읽기: ① 듣고 치기에서 낱말 하나를 다 칠 때마다 그 낱말을 읽어 줍니다(2026-12-31) ──
+  // 전체를 읽어 주는 동안에는 읽지 않고, 빨리 치면 읽던 낱말을 마친 뒤 가장 최근 낱말 하나만 읽습니다.
+  function sayTypedWord() {
+    const e = S.engine;
+    let last = null;
+    for (const m of e.text.matchAll(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)) {
+      if (m.index + m[0].length > e.pos) break;
+      last = m;
+    }
+    if (!last || last.index === S.saidAt) return;
+    S.saidAt = last.index;
+    if (!S.sayWords || S.phase !== "type" || S.speaking || !canSpeak()) return;
+    if (S.wordOn) S.nextWord = last[0]; else speakWord(last[0]);
+  }
+  function speakWord(w) {
+    const my = S;
+    const token = S.readToken || 0;
+    const u = new SpeechSynthesisUtterance(w);
+    u.lang = "en-US";
+    u.rate = 0.9;
+    const v = TT.drill.voice();
+    if (v) u.voice = v;
+    let gone = false;
+    const end = () => {
+      if (gone || S !== my || (S.readToken || 0) !== token) return;
+      gone = true;
+      clearTimeout(S.wordTimer);
+      S.wordOn = false;
+      const n = S.nextWord, f = S.afterWord;
+      S.nextWord = null;
+      if (n) { speakWord(n); return; }
+      S.afterWord = null;
+      if (f) f();
+    };
+    u.onend = end;
+    u.onerror = end;
+    S.wordOn = true;
+    speechSynthesis.speak(u);
+    S.wordTimer = setTimeout(end, 1500 + w.length * 100); // 끝났다는 신호를 주지 않는 기기에서도 멈추지 않게
+  }
+  // 토막을 다 쳤을 때: 마지막 낱말을 끝까지 들려준 뒤 넘어감
+  function laterAfterWord(fn, ms) {
+    if (!S.wordOn) { later(fn, ms); return; }
+    S.busy = true;
+    S.afterWord = () => later(fn, 150);
   }
 
   // ── 열고 닫기 ──
@@ -130,7 +179,7 @@
     });
     const cur = opts.resume ? validCurrent(rec, items) : null;
     S = {
-      set, items, opts, profile: opts.profile, strict: !!opts.profile.strict,
+      set, items, opts, profile: opts.profile, strict: !!opts.profile.strict, sayWords: opts.profile.sayWords !== false,
       idx: cur ? cur.item : 0, chunk: cur ? cur.chunk : 0, phase: cur ? cur.phase : "type",
       miss: cur ? cur.miss : {}, recall: cur ? cur.recall : null, ri: cur ? cur.ri : 0,
       started: false, speaking: false, reveal: false, engine: null, tiles: null, buf: "", tries: 0, busy: false, doneAt: 0,
@@ -237,6 +286,7 @@
   function newEngine() {
     const p = spot();
     S.engine = new TT.typing.Engine(typingText(S.items[p.i].chunks[p.c]), S.strict);
+    S.saidAt = -1;
   }
   function onChar(ch) {
     if (!S || !S.started || !typingPhase()) return;
@@ -250,7 +300,7 @@
       flashWrong(ch);
       const name = r.expected === " " ? "띄어쓰기(스페이스바)" : `‘${r.expected}’`;
       hint(r.streak >= 2 || S.phase === "recall" ? `다음 글자는 ${name}예요` : "빨간 칸의 글자를 다시 쳐 보세요.", r.streak >= 2 ? "help" : "soft");
-    } else if (r.kind === "ok") hint("", "");
+    } else if (r.kind === "ok") { hint("", ""); sayTypedWord(); }
     renderLine();
     renderTyped();
     if (e.done) chunkTyped();
@@ -271,8 +321,8 @@
       read(S.items[S.recall[S.ri].i].en, () => later(() => { S.ri++; if (S.ri < S.recall.length) enter("recall"); else enter("wrap"); }, 400));
       return;
     }
-    if (S.chunk + 1 < S.items[S.idx].chunks.length) later(() => { S.chunk++; enter("type"); }, 350);
-    else later(() => enter("look"), 450);
+    if (S.chunk + 1 < S.items[S.idx].chunks.length) laterAfterWord(() => { S.chunk++; enter("type"); }, 350);
+    else laterAfterWord(() => enter("look"), 450);
   }
 
   // ── 단어 카드 ──
@@ -413,6 +463,14 @@
     renderTools();
     focusInput();
   }
+  function toggleWords() {
+    if (!S) return;
+    S.sayWords = !S.sayWords;
+    if (!S.sayWords) S.nextWord = null;
+    if (!S.opts.local) { S.profile.sayWords = S.sayWords; TT.store.updateProfile(S.profile.id, { sayWords: S.sayWords }); }
+    renderTools();
+    focusInput();
+  }
   function toggleReveal() {
     if (!S || S.phase !== "recall") return;
     S.reveal = !S.reveal;
@@ -526,6 +584,9 @@
     $("#scSayAll").hidden = !(many && S.phase === "type");
     $("#scReveal").hidden = S.phase !== "recall";
     $("#scReveal").textContent = S.reveal ? "🙈 정답 가리기" : "💡 정답 보기";
+    $("#scWords").hidden = S.phase !== "type" || !canSpeak();
+    $("#scWords").textContent = S.sayWords ? "🔈 낱말 읽기: 켬" : "🔇 낱말 읽기: 끔";
+    $("#scWords").setAttribute("aria-pressed", String(S.sayWords));
     $("#scStrict").hidden = !["type", "recall"].includes(S.phase);
     $("#scStrict").textContent = "채점: " + (S.strict ? "엄격하게" : "너그럽게");
   }
@@ -584,6 +645,7 @@
     $("#scSay").addEventListener("click", () => replay());
     $("#scSayAll").addEventListener("click", () => replay(true));
     $("#scReveal").addEventListener("click", toggleReveal);
+    $("#scWords").addEventListener("click", toggleWords);
     $("#scStrict").addEventListener("click", toggleStrict);
     setInterval(() => { if (S && S.started) renderStats(); }, 500);
     trySample();

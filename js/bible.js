@@ -26,7 +26,13 @@
     return { text: `약 ${minutes(it)}분`, cls: "new" };
   }
 
-  // 목록: 맨 위 「이어서 할 분량」 + 장별 하루치 줄
+  // 목록: 맨 위 「이어서 할 분량」 + 장별 하루치 줄(장은 접어 두고, 지금 할 장만 펼침)
+  const openCh = new Set();
+  let lastCh = ""; // 지금 할 장이 바뀌면 그 장을 펼쳐 줌
+  $("#songGrid").addEventListener("toggle", (e) => {
+    const d = e.target.closest && e.target.closest("[data-bible-ch]");
+    if (d) openCh[d.open ? "add" : "delete"](d.dataset.bibleCh);
+  }, true);
   function listHtml(items, p) {
     const byDate = (a, b) => String((recOf(p, a) || {}).lastDate || "").localeCompare(String((recOf(p, b) || {}).lastDate || ""));
     const go = items.filter((it) => going(recOf(p, it))).sort(byDate).pop();
@@ -34,6 +40,8 @@
     const next = go || fresh || items.slice().sort(byDate)[0];
     const why = go ? "▶ 이어서 하기" : fresh ? (items.some((it) => done(recOf(p, it))) ? "▶ 다음 분량" : "▶ 여기서 시작") : "↻ 복습하기";
     const st = state(next, recOf(p, next));
+    const key = (c) => `${c.code}${c.no}`;
+    if (lastCh !== key(next.chapter)) openCh.add((lastCh = key(next.chapter)));
     let html = `
       <button type="button" class="song-card lesson-next" data-vid="${esc(next.videoId)}">
         <span class="thumb lesson-thumb"><b>${esc(next.title.replace(/^\S+ /, ""))}</b><small>${esc(next.chapter.book)}</small></span>
@@ -47,8 +55,9 @@
     (TT.bible || []).forEach((c) => {
       const list = items.filter((it) => it.chapter === c);
       if (!list.length) return;
-      html += `<section class="lesson-chapter">
-        <h3>${esc(c.book)} ${c.no}장<small>완주 ${list.filter((it) => done(recOf(p, it))).length} / ${list.length}일치</small></h3>
+      html += `<details class="cb-chapter" data-bible-ch="${key(c)}"${openCh.has(key(c)) ? " open" : ""}>
+        <summary><b>${esc(c.book)} ${c.no}장</b><span class="cb-chname"><small>${esc(list[0].artist)}${list.length > 1 ? " 외" : ""}</small></span>
+        <span class="cb-count">완주 ${list.filter((it) => done(recOf(p, it))).length} / ${list.length}일치</span></summary>
         <div class="unit-rows">${list.map((it) => {
           const r = recOf(p, it);
           const s = state(it, r);
@@ -57,7 +66,7 @@
             <span class="unit-main"><strong>${esc(it.artist)}</strong><small>${c.no}:${it.verses[0].ref.split(":")[1]}~${it.verses[it.verses.length - 1].ref.split(":")[1]} · ${it.verses.length}절</small></span>
             <span class="unit-state ${s.cls}">${esc(s.text)}</span>
           </button>`;
-        }).join("")}</div></section>`;
+        }).join("")}</div></details>`;
     });
     return html;
   }

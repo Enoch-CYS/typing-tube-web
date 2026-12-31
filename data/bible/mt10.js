@@ -1,0 +1,52 @@
+// 📖 영어 성경 — 마태복음 10장. docs/자료/영어성경/만들기.py 가 만든 파일입니다(본문을 손으로 고치지 않기).
+// 영문: Berean Standard Bible(퍼블릭 도메인) · 한글 ko: 성경전서 개역한글판, 대한성서공회(한 글자도 고치지 않음)
+// easy(쉬운 풀이)·notes(숙어)는 새로 쓴 글이며 윤석 님이 확인한 것만 넣습니다.
+window.TT = window.TT || {};
+(TT.bible = TT.bible || []).push({
+  code: "mt", book: "마태복음", no: 10,
+  days: [{"from": 1, "to": 8, "title": "열두 제자를 보내심"}, {"from": 9, "to": 15, "title": "길을 떠나는 제자들에게"}, {"from": 16, "to": 25, "title": "이리 가운데 있는 양"}, {"from": 26, "to": 33, "title": "두려워하지 말라"}, {"from": 34, "to": 42, "title": "십자가를 지고 따르는 길"}],
+  verses: [
+    {"v": 1, "en": "And calling His twelve disciples to Him, Jesus gave them authority over unclean spirits, so that they could drive them out and heal every disease and sickness.", "ko": "예수께서 그 열 두 제자를 부르사 더러운 귀신을 쫓아내며 모든 병과 모든 약한 것을 고치는 권능을 주시니라"},
+    {"v": 2, "en": "These are the names of the twelve apostles: first Simon, called Peter, and his brother Andrew; James son of Zebedee, and his brother John;", "ko": "열 두 사도의 이름은 이러하니 베드로라 하는 시몬을 비롯하여 그의 형제 안드레와 세베대의 아들 야고보와 그의 형제 요한,"},
+    {"v": 3, "en": "Philip and Bartholomew; Thomas and Matthew the tax collector; James son of Alphaeus, and Thaddaeus;", "ko": "빌립과 바돌로매, 도마와 세리 마태, 알패오의 아들 야고보와 다대오,"},
+    {"v": 4, "en": "Simon the Zealot, and Judas Iscariot, who betrayed Jesus.", "ko": "가나안인 시몬과 및 가룟 유다 곧 예수를 판 자라"},
+    {"v": 5, "en": "These twelve Jesus sent out with the following instructions: “Do not go onto the road of the Gentiles or enter any town of the Samaritans.", "ko": "예수께서 이 열 둘을 내어보내시며 명하여 가라사대 이방인의 길로도 가지 말고 사마리아인의 고을에도 들어가지 말고"},
+    {"v": 6, "en": "Go rather to the lost sheep of Israel.", "ko": "차라리 이스라엘 집의 잃어버린 양에게로 가라"},
+    {"v": 7, "en": "As you go, preach this message: ‘The kingdom of heaven is near.’", "ko": "가면서 전파하여 말하되 천국이 가까왔다 하고"},
+    {"v": 8, "en": "Heal the sick, raise the dead, cleanse the lepers, drive out demons. Freely you have received; freely give.", "ko": "병든 자를 고치며 죽은 자를 살리며 문둥이를 깨끗하게 하며 귀신을 쫓아내되 너희가 거저 받았으니 거저 주어라"},
+    {"v": 9, "en": "Do not carry any gold or silver or copper in your belts.", "ko": "너희 전대에 금이나 은이나 동이나 가지지 말고"},
+    {"v": 10, "en": "Take no bag for the road, or second tunic, or sandals, or staff; for the worker is worthy of his provisions.", "ko": "여행을 위하여 주머니나 두 벌 옷이나 신이나 지팡이를 가지지 말라 이는 일군이 저 먹을것 받는 것이 마땅함이니라"},
+    {"v": 11, "en": "Whatever town or village you enter, find out who is worthy there and stay at his house until you move on.", "ko": "아무 성이나 촌에 들어가든지 그 중에 합당한 자를 찾아내어 너희 떠나기까지 거기서 머물라"},
+    {"v": 12, "en": "As you enter the home, greet its occupants.", "ko": "또 그 집에 들어가면서 평안하기를 빌라"},
+    {"v": 13, "en": "If the home is worthy, let your peace rest on it; but if it is not, let your peace return to you.", "ko": "그 집이 이에 합당하면 너희 빈 평안이 거기 임할 것이요 만일 합당치 아니하면 그 평안이 너희에게 돌아올 것이니라"},
+    {"v": 14, "en": "And if anyone will not welcome you or heed your words, shake the dust off your feet when you leave that home or town.", "ko": "누구든지 너희를 영접도 아니하고 너희 말을 듣지도 아니하거든 그 집이나 성에서 나가 너희 발의 먼지를 떨어 버리라"},
+    {"v": 15, "en": "Truly I tell you, it will be more bearable for Sodom and Gomorrah on the day of judgment than for that town.", "ko": "내가 진실로 너희에게 이르노니 심판날에 소돔과 고모라 땅이 그 성보다 견디기 쉬우리라"},
+    {"v": 16, "en": "Behold, I am sending you out like sheep among wolves; therefore be as shrewd as snakes and as innocent as doves.", "ko": "보라 내가 너희를 보냄이 양을 이리 가운데 보냄과 같도다 그러므로 너희는 뱀 같이 지혜롭고 비둘기 같이 순결하라"},
+    {"v": 17, "en": "But beware of men; for they will hand you over to their councils and flog you in their synagogues.", "ko": "사람들을 삼가라 저희가 너희를 공회에 넘겨 주겠고 저희 회당에서 채찍질 하리라"},
+    {"v": 18, "en": "On My account, you will be brought before governors and kings as witnesses to them and to the Gentiles.", "ko": "또 너희가 나를 인하여 총독들과 임금들 앞에 끌려 가리니 이는 저희와 이방인들에게 증거가 되게 하려 하심이라"},
+    {"v": 19, "en": "But when they hand you over, do not worry about how to respond or what to say. In that hour you will be given what to say.", "ko": "너희를 넘겨줄 때에 어떻게 또는 무엇을 말할까 염려치 말라 그 때에 무슨 말할 것을 주시리니"},
+    {"v": 20, "en": "For it will not be you speaking, but the Spirit of your Father speaking through you.", "ko": "말하는 이는 너희가 아니라 너희 속에서 말씀하시는 자 곧 너희 아버지의 성령이시니라"},
+    {"v": 21, "en": "Brother will betray brother to death, and a father his child; children will rise against their parents and have them put to death.", "ko": "장차 형제가 형제를, 아비가 자식을 죽는데 내어주며 자식들이 부모를 대적하여 죽게 하리라"},
+    {"v": 22, "en": "You will be hated by everyone because of My name, but the one who perseveres to the end will be saved.", "ko": "또 너희가 내 이름을 인하여 모든 사람에게 미움을 받을 것이나 나중까지 견디는 자는 구원을 얻으리라"},
+    {"v": 23, "en": "When they persecute you in one town, flee to the next. Truly I tell you, you will not reach all the towns of Israel before the Son of Man comes.", "ko": "이 동네에서 너희를 핍박하거든 저 동네로 피하라 내가 진실로 너희에게 이르노니 이스라엘의 모든 동네를 다 다니지 못하여서 인자가 오리라"},
+    {"v": 24, "en": "A disciple is not above his teacher, nor a servant above his master.", "ko": "제자가 그 선생보다, 또는 종이 그 상전보다 높지 못하나니"},
+    {"v": 25, "en": "It is enough for a disciple to be like his teacher, and a servant like his master. If the head of the house has been called Beelzebul, how much more the members of his household!", "ko": "제자가 그 선생 같고 종이 그 상전 같으면 족하도다 집 주인을 바알세불이라 하였거든 하물며 그 집 사람들이랴"},
+    {"v": 26, "en": "So do not be afraid of them. For there is nothing concealed that will not be disclosed, and nothing hidden that will not be made known.", "ko": "그런즉 저희를 두려워하지 말라 감추인 것이 드러나지 않을 것이 없고 숨은 것이 알려지지 않을 것이 없느니라"},
+    {"v": 27, "en": "What I tell you in the dark, speak in the daylight; what is whispered in your ear, proclaim from the housetops.", "ko": "내가 너희에게 어두운데서 이르는 것을 광명한데서 말하며 너희가 귓속으로 듣는 것을 집 위에서 전파하라"},
+    {"v": 28, "en": "Do not be afraid of those who kill the body but cannot kill the soul. Instead, fear the One who can destroy both soul and body in hell.", "ko": "몸은 죽여도 영혼은 능히 죽이지 못하는 자들을 두려워하지 말고 오직 몸과 영혼을 능히 지옥에 멸하시는 자를 두려워하라"},
+    {"v": 29, "en": "Are not two sparrows sold for a penny? Yet not one of them will fall to the ground apart from the will of your Father.", "ko": "참새 두 마리가 한 앗사리온에 팔리는 것이 아니냐 그러나 너희 아버지께서 허락지 아니하시면 그 하나라도 땅에 떨어지지 아니하리라"},
+    {"v": 30, "en": "And even the very hairs of your head are all numbered.", "ko": "너희에게는 머리털까지 다 세신바 되었나니"},
+    {"v": 31, "en": "So do not be afraid; you are worth more than many sparrows.", "ko": "두려워하지 말라 너희는 많은 참새보다 귀하니라"},
+    {"v": 32, "en": "Therefore everyone who confesses Me before men, I will also confess him before My Father in heaven.", "ko": "누구든지 사람 앞에서 나를 시인하면 나도 하늘에 계신 내 아버지 앞에서 저를 시인할 것이요"},
+    {"v": 33, "en": "But whoever denies Me before men, I will also deny him before My Father in heaven.", "ko": "누구든지 사람 앞에서 나를 부인하면 나도 하늘에 계신 내 아버지 앞에서 저를 부인하리라"},
+    {"v": 34, "en": "Do not assume that I have come to bring peace to the earth; I have not come to bring peace, but a sword.", "ko": "내가 세상에 화평을 주러 온 줄로 생각지 말라 화평이 아니요 검을 주러 왔노라"},
+    {"v": 35, "en": "For I have come to turn ‘a man against his father, a daughter against her mother, a daughter-in-law against her mother-in-law.", "ko": "내가 온 것은 사람이 그 아비와, 딸이 어미와, 며느리가 시어미와 불화하게 하려 함이니"},
+    {"v": 36, "en": "A man’s enemies will be the members of his own household.’", "ko": "사람의 원수가 자기 집안 식구리라"},
+    {"v": 37, "en": "Anyone who loves his father or mother more than Me is not worthy of Me; anyone who loves his son or daughter more than Me is not worthy of Me;", "ko": "아비나 어미를 나보다 더 사랑하는 자는 내게 합당치 아니하고 아들이나 딸을 나보다 더 사랑하는 자도 내게 합당치 아니하고"},
+    {"v": 38, "en": "and anyone who does not take up his cross and follow Me is not worthy of Me.", "ko": "또 자기 십자가를 지고 나를 좇지 않는 자도 내게 합당치 아니하니라"},
+    {"v": 39, "en": "Whoever finds his life will lose it, and whoever loses his life for My sake will find it.", "ko": "자기 목숨을 얻는 자는 잃을 것이요 나를 위하여 자기 목숨을 잃는 자는 얻으리라"},
+    {"v": 40, "en": "He who receives you receives Me, and he who receives Me receives the One who sent Me.", "ko": "너희를 영접하는 자는 나를 영접하는 것이요 나를 영접하는 자는 나 보내신 이를 영접하는 것이니라"},
+    {"v": 41, "en": "Whoever receives a prophet because he is a prophet will receive a prophet’s reward, and whoever receives a righteous man because he is a righteous man will receive a righteous man’s reward.", "ko": "선지자의 이름으로 선지자를 영접하는 자는 선지자의 상을 받을 것이요 의인의 이름으로 의인을 영접하는 자는 의인의 상을 받을 것이요"},
+    {"v": 42, "en": "And if anyone gives even a cup of cold water to one of these little ones because he is My disciple, truly I tell you, he will never lose his reward.”", "ko": "또 누구든지 제자의 이름으로 이 소자 중 하나에게 냉수 한 그릇이라도 주는 자는 내가 진실로 너희에게 이르노니 그 사람이 결단코 상을 잃지 아니하리라 하시니라"}
+  ]
+});

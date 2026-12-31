@@ -1,7 +1,7 @@
 // 서비스 워커 — 앱 파일을 보관해 두어 설치(PWA)와 빠른 열기를 돕습니다.
 // 인터넷이 될 때는 항상 새 파일을 먼저 받아(network-first) 고친 내용이 바로 보이게 합니다.
 // 유튜브 영상은 보관하지 않습니다(영상 재생에는 인터넷이 필요).
-const CACHE = "typing-tube-v33";
+const CACHE = "typing-tube-v34";
 const ASSETS = [
   "./",
   "./index.html",
@@ -22,6 +22,33 @@ const ASSETS = [
   "./data/lessons/bm-ch8.js",
   "./data/lessons/bm-notes.js",
   "./data/bible/mt05.js",
+  "./data/bible/mt06.js",
+  "./data/bible/mt07.js",
+  "./data/bible/mt08.js",
+  "./data/bible/mt09.js",
+  "./data/bible/mt10.js",
+  "./data/bible/mt11.js",
+  "./data/bible/mt12.js",
+  "./data/bible/mt13.js",
+  "./data/bible/mt14.js",
+  "./data/bible/mt15.js",
+  "./data/bible/mt16.js",
+  "./data/bible/mt17.js",
+  "./data/bible/mt18.js",
+  "./data/bible/mt19.js",
+  "./data/bible/mt20.js",
+  "./data/bible/mt21.js",
+  "./data/bible/mt22.js",
+  "./data/bible/mt23.js",
+  "./data/bible/mt24.js",
+  "./data/bible/mt25.js",
+  "./data/bible/mt26.js",
+  "./data/bible/mt27.js",
+  "./data/bible/mt28.js",
+  "./data/bible/mt01.js",
+  "./data/bible/mt02.js",
+  "./data/bible/mt03.js",
+  "./data/bible/mt04.js",
   "./data/dict.js",
   "./js/ui.js",
   "./js/storage.js",

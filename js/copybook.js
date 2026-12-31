@@ -131,6 +131,7 @@
   const done = (r) => !!(r && r.completed);
   const minutes = (d) => Math.max(1, Math.round(d.pairs.reduce((n, p) => n + p.en.length / 75 + TT.scribe.splitChunks(p.en).length / 3, 0)));
   const openCh = new Set(); // 펼쳐 둔 챕터(다시 그려도 그대로)
+  let lastCh = 0;
   function state(d, r) {
     if (yellow(d)) return { text: "🟡 확인 필요", cls: "cb-warn" };
     if (going(r)) return { text: `이어서 ${Math.min(r.current.lineIndex + 1, d.pairs.length)}/${d.pairs.length}`, cls: "go" };
@@ -156,7 +157,7 @@
         <span class="thumb lesson-thumb"><b>Day ${next.no}</b><small>${c ? `Chapter ${c.no}` : ""}</small></span>
         <span class="song-body"><span class="song-tags"><span class="tag">${go ? "▶ 이어서 하기" : fresh ? "▶ 다음 Day" : "↻ 복습하기"}</span></span>
         <strong>Day ${next.no}</strong><span class="song-state ${s.cls}">${esc(s.text)}</span></span></button>`;
-      if (!openCh.size && c) openCh.add(c.no);
+      if (c && lastCh !== c.no) openCh.add((lastCh = c.no));
     }
     if (wait.length) html += `<div class="cb-notice"><p>🟡 확인할 Day가 ${wait.length}편 있어요. 확인을 마쳐야 연습이 열려요.</p><button type="button" class="btn" data-check="${wait[0].no}">하나씩 확인하기</button></div>`;
     (b.chapters || []).forEach((c) => {

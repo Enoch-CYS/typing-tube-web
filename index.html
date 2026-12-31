@@ -258,6 +258,28 @@
       <div id="bnRoot" class="bn"></div>
     </section>
 
+    <!-- 영어 필사: Day 확인(합치기·나누기·고치기) — 관리자만 -->
+    <section data-screen="copycheck" id="copycheck" class="screen" hidden>
+      <div class="screen-head">
+        <div><h1 id="ccTitle"></h1><p id="ccSub" class="note"></p></div>
+        <button id="ccBack" type="button" class="btn ghost">← 목록</button>
+      </div>
+      <div id="ccWarn" class="cb-notice"></div>
+      <div class="cc-grid">
+        <div>
+          <ol id="ccPairs" class="cc-list"></ol>
+          <h2>표현</h2>
+          <ul id="ccNotes" class="cc-notes"></ul>
+        </div>
+        <details class="cc-page" open><summary>책 쪽 보기</summary><div id="ccPage"></div></details>
+      </div>
+      <div class="cc-bar">
+        <button id="ccUndo" type="button" class="btn">↶ 되돌리기</button>
+        <button id="ccDone" type="button" class="btn"></button>
+        <button id="ccNext" type="button" class="btn primary">✓ 확인 · 다음 노란 Day ▶</button>
+      </div>
+    </section>
+
     <section data-screen="done" class="screen narrow" hidden>
       <div class="card done-card">
         <p id="doneWho" class="done-who"></p>
@@ -301,6 +323,11 @@
           <h3>☁ 곡 창고 (구글 시트)</h3>
           <p class="note">연결하면 여기서 검수한 곡이 아들·학생 기기로 가고, 학생들의 완주 기록이 모여요.</p>
           <div id="cloudPanel" class="cloud-panel"></div>
+        </div>
+        <div class="card">
+          <h2>📗 영어 필사 (나만 보기)</h2>
+          <p>필사책 꾸러미 파일을 넣어요. 이 기기와 곡 창고에 관리자만 볼 수 있게 저장하고, 백업 파일에는 넣지 않아요.</p>
+          <div id="copyPanel"></div>
         </div>
         <div class="card">
           <h2>백업</h2>
@@ -466,6 +493,7 @@
   <script src="js/scribe.js"></script>
   <script src="js/bible.js"></script>
   <script src="js/booknote.js"></script>
+  <script src="js/copybook.js"></script>
   <script src="js/maker.js"></script>
   <script src="js/app.js"></script>
 </body>

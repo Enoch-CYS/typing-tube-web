@@ -154,7 +154,7 @@
   }
   async function addVideoFlow() {
     const curCat = TT.songs.catOf(TT.songs.meta(M.vid) || {}).id;
-    const cats = (TT.categories || []).filter((c) => c.kind !== "lesson" && c.kind !== "verses").map((c) => `<option value="${esc(c.id)}"${c.id === curCat ? " selected" : ""}>${esc(c.icon + " " + c.name)}</option>`).join("");
+    const cats = (TT.categories || []).filter((c) => !["lesson", "verses", "copy"].includes(c.kind)).map((c) => `<option value="${esc(c.id)}"${c.id === curCat ? " selected" : ""}>${esc(c.icon + " " + c.name)}</option>`).join("");
     const body =
       `<label class="field">유튜브 주소<input class="v-url" type="url" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false"></label>` +
       `<label class="field">제목<input class="v-title" type="text" maxlength="120" spellcheck="false"></label>` +

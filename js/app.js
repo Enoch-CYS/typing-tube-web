@@ -158,6 +158,7 @@
     const p = store.profile(id);
     if (!p) return;
     app.profile = p;
+    app.copyOpen = false; // 「영어 필사」는 사용자를 바꾸면 PIN을 다시 물음
     store.saveSettings({ lastProfile: p.id });
     app.cat = null;
     goCats();
@@ -207,7 +208,16 @@
     $("#catsHello").textContent = `${p.avatar} ${p.nickname} 님, 무엇으로 연습할까요?`;
     const { active, published } = songSets(isAdmin);
     const doneIn = (list) => list.filter((it) => { const r = store.record(p.id, it.videoId); return r && r.completed; }).length;
-    $("#catGrid").innerHTML = (TT.categories || []).map((c) => {
+    $("#catGrid").innerHTML = (TT.categories || []).filter((c) => isAdmin || !c.adminOnly).map((c) => {
+      if (c.kind === "copy") {
+        const k = TT.copybook.count(p);
+        return `
+        <button type="button" class="cat-card" data-cat="${esc(c.id)}">
+          <span class="cat-icon" aria-hidden="true">${c.icon}</span>
+          <strong>${esc(c.name)}</strong>
+          <span class="cat-meta">${k.all ? `${k.all}편 · 완주 ${k.done}편${k.yellow ? ` · 확인할 것 ${k.yellow}` : ""}` : "책을 가져와 주세요"} · 🔒 나만 보기</span>
+        </button>`;
+      }
       const pub = published.filter(inCat(c.id));
       const ready = active.filter(inCat(c.id)).length - pub.length;
       const done = doneIn(pub);
@@ -226,8 +236,17 @@
     $("#catsNote").textContent = isAdmin ? "관리자에게는 준비 중인 곡·영상도 보여요. 학생에게는 검수를 마친 것만 보여요." : "";
     renderCloudBar();
   }
-  function chooseCat(id) {
+  const isCopyCat = (id) => (TT.categories || []).some((c) => c.id === id && c.kind === "copy");
+  async function chooseCat(id) {
     const isAdmin = app.profile && app.profile.role === "admin";
+    if (isCopyCat(id)) { // 책 필사: 관리자 이름은 누구나 고를 수 있어 PIN까지 확인
+      if (!isAdmin || (!app.copyOpen && !(await requireAdmin()))) return;
+      app.copyOpen = true;
+      app.cat = id;
+      goSongs();
+      TT.copybook.enter();
+      return;
+    }
     if (!isAdmin && !songSets(false).published.some(inCat(id))) {
       toast("곧 열려요! 선생님(부모님)이 준비하면 여기에 나와요.");
       return;
@@ -239,7 +258,7 @@
   // ── 곡 고르기 ──
   function goSongs() {
     if (!app.profile) { renderProfiles(); show("profiles"); return; }
-    if (!app.cat) { goCats(); return; }
+    if (!app.cat || (isCopyCat(app.cat) && !app.copyOpen)) { app.cat = null; goCats(); return; }
     app.profile = store.profile(app.profile.id) || app.profile;
     renderSongs();
     show("songs");
@@ -290,6 +309,12 @@
     const isAdmin = p.role === "admin";
     const cat = (TT.categories || []).find((c) => c.id === app.cat) || { icon: "🎵", name: "곡" };
     $("#songsHello").textContent = `${cat.icon} ${cat.name}`;
+    if (isCopyCat(app.cat)) {
+      $("#songsNote").textContent = "";
+      $("#songGrid").classList.add("lesson-list");
+      $("#songGrid").innerHTML = TT.copybook.listHtml(p);
+      return;
+    }
     const { out, active, visible } = songSets(isAdmin);
     const u = unitOfCat(app.cat);
     const items = visible.filter(inCat(app.cat));
@@ -562,12 +587,13 @@
     }).join("");
     renderRecords();
     renderCloudPanel();
+    TT.copybook.renderAdmin();
   }
 
   // 관리 화면의 연습 기록: 사용자 → 곡별 완주 횟수·마지막·가장 좋은 기록·다시 볼 단어
   function renderRecords() {
     const records = store.allRecords();
-    const titleOf = (vid) => { const m = TT.songs.meta(vid); return m ? m.title : vid; };
+    const titleOf = (vid) => { const m = TT.songs.meta(vid); return m ? m.title : TT.copybook.titleOf(vid) || vid; };
     const rows = store.profiles().map((p) => {
       const recs = Object.entries(records[p.id] || {});
       if (!recs.length) {
@@ -695,7 +721,7 @@
     $("#switchUserBtn").addEventListener("click", () => { app.profile = null; renderProfiles(); show("profiles"); });
     $("#songGrid").addEventListener("click", (e) => {
       const b = e.target.closest(".song-card, .unit-row");
-      if (b) startSong(b.dataset.vid);
+      if (b && b.dataset.vid) startSong(b.dataset.vid);
     });
     $("#catGrid").addEventListener("click", (e) => {
       const b = e.target.closest(".cat-card");
@@ -715,7 +741,7 @@
     $("#exportAll").addEventListener("click", exportAll);
     $("#importAll").addEventListener("click", importAll);
     $("#changePin").addEventListener("click", changePin);
-    $("#lockAdmin").addEventListener("click", () => { app.adminUntil = 0; toast("관리를 잠갔어요."); goSongsOrProfiles(); });
+    $("#lockAdmin").addEventListener("click", () => { app.adminUntil = 0; app.copyOpen = false; toast("관리를 잠갔어요."); goSongsOrProfiles(); });
     $("#mBack").addEventListener("click", () => { renderAdmin(); show("admin"); });
   }
   // ── 곡 창고(구글 시트) 화면 ──
@@ -914,6 +940,7 @@
     TT.drill.init();
     TT.scribe.init();
     if (TT.booknote) TT.booknote.init();
+    TT.copybook.init();
     TT.maker.init();
     if (location.protocol === "file:") {
       $("#fileWarn").hidden = false;
@@ -928,6 +955,6 @@
     TT.cloud.init();
   }
 
-  TT.app = { show, showDone, goSongs, requireAdmin, screen: () => app.screen };
+  TT.app = { show, showDone, goSongs, requireAdmin, screen: () => app.screen, profile: () => app.profile };
   document.addEventListener("DOMContentLoaded", init);
 })();

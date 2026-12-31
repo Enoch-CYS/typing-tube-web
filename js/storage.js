@@ -147,6 +147,9 @@
     replaceBookNotes(all) { return write("bookNotes", all || {}); },
     bookRepeat() { return read("bookRepeat", {}); },
     saveBookRepeat(all) { return write("bookRepeat", all || {}); },
+    // ── 영어 필사 책(관리자만) — 백업 파일에는 넣지 않습니다(책 글이 파일로 돌아다니지 않게) ──
+    copyBook() { return read("copyBook", null); },
+    saveCopyBook(b) { return write("copyBook", b); },
     clearRecords(pid) {
       const r = this.allRecords();
       delete r[pid];

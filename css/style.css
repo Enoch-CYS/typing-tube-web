@@ -747,9 +747,9 @@ body[data-view="scribe"] main { padding-top: 12px; padding-bottom: 16px; }
 @media (max-width: 860px) { .cc-grid { grid-template-columns: minmax(0, 1fr); } .cc-page { position: static; order: -1; } .cc-bar .btn { flex: 1 1 40%; } }
 
 /* 영어 성경: 책 고르는 단추 */
-.bible-books { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; grid-column: 1 / -1; margin: 0 0 14px; }
-.bible-book { min-height: 56px; padding: 8px 14px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--surface); color: inherit; font: inherit; cursor: pointer; display: grid; gap: 2px; text-align: center; }
-.bible-book small { opacity: 0.75; }
+.bible-books { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; grid-column: 1 / -1; margin: 0 0 14px; }
+.bible-book { min-height: 56px; padding: 8px 4px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--surface); color: inherit; font: inherit; cursor: pointer; display: grid; gap: 2px; text-align: center; }
+.bible-book small { opacity: 0.75; white-space: nowrap; }
 .bible-book[aria-pressed="true"] { border-color: var(--accent); background: var(--surface-2); }
 .bible-book[aria-pressed="true"] b { color: var(--accent); }
 .bible-book:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

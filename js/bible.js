@@ -60,7 +60,7 @@
     if (lastCh !== key(next.chapter)) openCh.add((lastCh = key(next.chapter)));
     let html = books.length < 2 ? "" : `<div class="bible-books" role="group" aria-label="책 고르기">${books.map((b) => {
       const mine = all.filter((it) => it.chapter.code === b.code);
-      return `<button type="button" class="bible-book" data-bible-book="${b.code}" aria-pressed="${b.code === code}"><b>${esc(b.name)}</b><small>완주 ${mine.filter((it) => done(recOf(p, it))).length} / ${mine.length}일치</small></button>`;
+      return `<button type="button" class="bible-book" data-bible-book="${b.code}" aria-pressed="${b.code === code}"><b>${esc(b.name)}</b><small>완주 ${mine.filter((it) => done(recOf(p, it))).length}/${mine.length}</small></button>`;
     }).join("")}</div>`;
     html += `
       <button type="button" class="song-card lesson-next" data-vid="${esc(next.videoId)}">

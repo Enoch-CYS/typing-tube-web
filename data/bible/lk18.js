@@ -1,0 +1,53 @@
+// 📖 영어 성경 — 누가복음 18장. docs/자료/영어성경/만들기.py 가 만든 파일입니다(본문을 손으로 고치지 않기).
+// 영문: Berean Standard Bible(퍼블릭 도메인) · 한글 ko: 성경전서 개역한글판, 대한성서공회(한 글자도 고치지 않음)
+// easy(쉬운 풀이)·notes(숙어)는 새로 쓴 글이며 윤석 님이 확인한 것만 넣습니다.
+window.TT = window.TT || {};
+(TT.bible = TT.bible || []).push({
+  code: "lk", book: "누가복음", no: 18,
+  days: [{"from": 1, "to": 8, "title": "포기하지 않는 기도"}, {"from": 9, "to": 17, "title": "세리의 기도와 어린아이"}, {"from": 18, "to": 30, "title": "재물 많은 관원"}, {"from": 31, "to": 43, "title": "수난 예고와 여리고의 맹인"}],
+  verses: [
+    {"v": 1, "en": "Then Jesus told them a parable about their need to pray at all times and not lose heart:", "ko": "항상 기도하고 낙망치 말아야 될 것을 저희에게 비유로 하여"},
+    {"v": 2, "en": "“In a certain town there was a judge who neither feared God nor respected men.", "ko": "가라사대 어떤 도시에 하나님을 두려워 아니하고 사람을 무시하는 한 재판관이 있는데"},
+    {"v": 3, "en": "And there was a widow in that town who kept appealing to him, ‘Give me justice against my adversary.’", "ko": "그 도시에 한 과부가 있어 자주 그에게 가서 내 원수에 대한 나의 원한을 풀어 주소서 하되"},
+    {"v": 4, "en": "For a while he refused, but later he said to himself, ‘Though I neither fear God nor respect men,", "ko": "그가 얼마 동안 듣지 아니하다가 후에 속으로 생각하되 내가 하나님을 두려워 아니하고 사람을 무시하나"},
+    {"v": 5, "en": "yet because this widow keeps pestering me, I will give her justice. Then she will stop wearing me out with her perpetual requests.’”", "ko": "이 과부가 나를 번거롭게 하니 내가 그 원한을 풀어 주리라 그렇지 않으면 늘 와서 나를 괴롭게 하리라 하였느니라"},
+    {"v": 6, "en": "And the Lord said, “Listen to the words of the unjust judge.", "ko": "주께서 또 가라사대 불의한 재판관의 말한 것을 들으라"},
+    {"v": 7, "en": "Will not God bring about justice for His elect who cry out to Him day and night? Will He continue to defer their help?", "ko": "하물며 하나님께서 그 밤낮 부르짖는 택하신 자들의 원한을 풀어 주지 아니하시겠느냐 저희에게 오래 참으시겠느냐"},
+    {"v": 8, "en": "I tell you, He will promptly carry out justice on their behalf. Nevertheless, when the Son of Man comes, will He find faith on earth?”", "ko": "내가 너희에게 이르노니 속히 그 원한을 풀어 주시리라 그러나 인자가 올 때에 세상에서 믿음을 보겠느냐 하시니라"},
+    {"v": 9, "en": "To some who trusted in their own righteousness and viewed others with contempt, He also told this parable:", "ko": "또 자기를 의롭다고 믿고 다른 사람을 멸시하는 자들에게 이 비유로 말씀하시되"},
+    {"v": 10, "en": "“Two men went up to the temple to pray. One was a Pharisee and the other a tax collector.", "ko": "두 사람이 기도하러 성전에 올라가니 하나는 바리새인이요 하나는 세리라"},
+    {"v": 11, "en": "The Pharisee stood by himself and prayed, ‘God, I thank You that I am not like the other men—swindlers, evildoers, adulterers—or even like this tax collector.", "ko": "바리새인은 서서 따로 기도하여 가로되 하나님이여 나는 다른 사람들 곧 토색, 불의, 간음을 하는 자들과 같지 아니하고 이 세리와도 같지 아니함을 감사하나이다"},
+    {"v": 12, "en": "I fast twice a week and pay tithes of all that I acquire.’", "ko": "나는 이레에 두번씩 금식하고 또 소득의 십일조를 드리나이다 하고"},
+    {"v": 13, "en": "But the tax collector stood at a distance, unwilling even to lift up his eyes to heaven. Instead, he beat his breast and said, ‘God, have mercy on me, a sinner!’", "ko": "세리는 멀리 서서 감히 눈을 들어 하늘을 우러러 보지도 못하고 다만 가슴을 치며 가로되 하나님이여 불쌍히 여기옵소서 나는 죄인이로소이다 하였느니라"},
+    {"v": 14, "en": "I tell you, this man, rather than the Pharisee, went home justified. For everyone who exalts himself will be humbled, but the one who humbles himself will be exalted.”", "ko": "내가 너희에게 이르노니 이 사람이 저보다 의롭다 하심을 받고 집에 내려 갔느니라 무릇 자기를 높이는 자는 낮아지고 자기를 낮추는 자는 높아지리라 하시니라"},
+    {"v": 15, "en": "Now people were even bringing their babies to Jesus for Him to place His hands on them. And when the disciples saw this, they rebuked those who brought them.", "ko": "사람들이 예수의 만져 주심을 바라고 자기 어린 아기를 데리고 오매 제자들이 보고 꾸짖거늘"},
+    {"v": 16, "en": "But Jesus called the children to Him and said, “Let the little children come to Me, and do not hinder them! For the kingdom of God belongs to such as these.", "ko": "예수께서 그 어린 아이들을 불러 가까이 하시고 이르시되 어린 아이들이 내게 오는 것을 용납하고 금하지 말라 하나님의 나라가 이런 자의 것이니라"},
+    {"v": 17, "en": "Truly I tell you, anyone who does not receive the kingdom of God like a little child will never enter it.”", "ko": "내가 진실로 너희에게 이르노니 누구든지 하나님의 나라를 어린 아이와 같이 받들지 않는 자는 결단코 들어가지 못하리라 하시니라"},
+    {"v": 18, "en": "Then a certain ruler asked Him, “Good Teacher, what must I do to inherit eternal life?”", "ko": "어떤 관원이 물어 가로되 선한 선생님이여 내가 무엇을 하여야 영생을 얻으리이까"},
+    {"v": 19, "en": "“Why do you call Me good?” Jesus replied. “No one is good except God alone.", "ko": "예수께서 이르시되 네가 어찌하여 나를 선하다 일컫느냐 하나님 한분 외에는 선한 이가 없느니라"},
+    {"v": 20, "en": "You know the commandments: ‘Do not commit adultery, do not murder, do not steal, do not bear false witness, honor your father and mother.’”", "ko": "네가 계명을 아나니 간음하지 말라, 살인하지 말라, 도적질하지 말라, 거짓증거하지 말라, 네 부모를 공경하라 하였느니라"},
+    {"v": 21, "en": "“All these I have kept from my youth,” he said.", "ko": "여짜오되 이것은 내가 어려서부터 다 지키었나이다"},
+    {"v": 22, "en": "On hearing this, Jesus told him, “You still lack one thing: Sell everything you own and give to the poor, and you will have treasure in heaven. Then come, follow Me.”", "ko": "예수께서 이 말을 들으시고 이르시되 네가 오히려 한 가지 부족한 것이 있으니 네게 있는 것을 다 팔아 가난한 자들을 나눠 주라 그리하면 하늘에서 보화가 네게 있으리라 그리고 와서 나를 좇으라 하시니"},
+    {"v": 23, "en": "But when the ruler heard this, he became very sad, because he was extremely wealthy.", "ko": "그 사람이 큰 부자인고로 이 말씀을 듣고 심히 근심하더라"},
+    {"v": 24, "en": "Seeing the man’s sadness, Jesus said, “How hard it is for the rich to enter the kingdom of God!", "ko": "예수께서 저를 보시고 가라사대 재물이 있는 자는 하나님의 나라에 들어가기가 어떻게 어려운지"},
+    {"v": 25, "en": "Indeed, it is easier for a camel to pass through the eye of a needle than for a rich man to enter the kingdom of God.”", "ko": "약대가 바늘귀로 들어가는 것이 부자가 하나님의 나라에 들어가는 것보다 쉬우니라 하신대"},
+    {"v": 26, "en": "Those who heard this asked, “Who then can be saved?”", "ko": "듣는 자들이 가로되 그런즉 누가 구원을 얻을 수 있나이까"},
+    {"v": 27, "en": "But Jesus said, “What is impossible with man is possible with God.”", "ko": "가라사대 무릇 사람의 할 수 없는 것을 하나님은 하실 수 있느니라"},
+    {"v": 28, "en": "“Look,” said Peter, “we have left all we had to follow You.”", "ko": "베드로가 여짜오되 보옵소서 우리가 우리의 것을 다 버리고 주를 좇았나이다"},
+    {"v": 29, "en": "“Truly I tell you,” Jesus replied, “no one who has left home or wife or brothers or parents or children for the sake of the kingdom of God", "ko": "이르시되 내가 진실로 너희에게 이르노니 하나님의 나라를 위하여 집이나 아내나 형제나 부모나 자녀를 버린 자는"},
+    {"v": 30, "en": "will fail to receive many times more in this age—and in the age to come, eternal life.”", "ko": "금세에 있어 여러 배를 받고 내세에 영생을 받지 못할 자가 없느니라 하시니라"},
+    {"v": 31, "en": "Then Jesus took the Twelve aside and said to them, “Look, we are going up to Jerusalem, and everything the prophets have written about the Son of Man will be fulfilled.", "ko": "예수께서 열 두 제자를 데리시고 이르시되 보라 우리가 예루살렘으로 올라가노니 선지자들로 기록된 모든 것이 인자에게 응하리라"},
+    {"v": 32, "en": "He will be delivered over to the Gentiles and will be mocked and insulted and spit upon.", "ko": "인자가 이방인들에게 넘기워 희롱을 받고 능욕을 받고 침 뱉음을 받겠으며"},
+    {"v": 33, "en": "They will flog Him and kill Him, and on the third day He will rise again.”", "ko": "저희는 채찍질하고 죽일 것이니 저는 삼일만에 살아나리라 하시되"},
+    {"v": 34, "en": "But the disciples did not understand any of these things. The meaning was hidden from them, and they did not comprehend what He was saying.", "ko": "제자들이 이것을 하나도 깨닫지 못하였으니 그 말씀이 감추였으므로 저희가 그 이르신 바를 알지 못하였더라"},
+    {"v": 35, "en": "As Jesus drew near to Jericho, a blind man was sitting beside the road, begging.", "ko": "여리고에 가까이 오실 때에 한 소경이 길 가에 앉아 구걸하다가"},
+    {"v": 36, "en": "When he heard the crowd going by, he asked what was happening.", "ko": "무리의 지남을 듣고 이 무슨 일이냐고 물은대"},
+    {"v": 37, "en": "“Jesus of Nazareth is passing by,” they told him.", "ko": "저희가 나사렛 예수께서 지나신다 하니"},
+    {"v": 38, "en": "So he called out, “Jesus, Son of David, have mercy on me!”", "ko": "소경이 외쳐 가로되 다윗의 자손 예수여 나를 불쌍히 여기소서 하거늘"},
+    {"v": 39, "en": "Those who led the way admonished him to be silent, but he cried out all the louder, “Son of David, have mercy on me!”", "ko": "앞서 가는 자들이 저를 꾸짖어 잠잠하라 하되 저가 더욱 심히 소리질러 다윗의 자손이여 나를 불쌍히 여기소서 하는지라"},
+    {"v": 40, "en": "Jesus stopped and directed that the man be brought to Him. When he had been brought near, Jesus asked him,", "ko": "예수께서 머물러 서서 명하여 데려오라 하셨더니 저가 가까이 오매 물어 가라사대"},
+    {"v": 41, "en": "“What do you want Me to do for you?” “Lord,” he said, “let me see again.”", "ko": "네게 무엇을 하여 주기를 원하느냐 가로되 주여 보기를 원하나이다"},
+    {"v": 42, "en": "“Receive your sight!” Jesus replied. “Your faith has healed you.”", "ko": "예수께서 저에게 이르시되 보아라 네 믿음이 너를 구원하였느니라 하시매"},
+    {"v": 43, "en": "Immediately he received his sight and followed Jesus, glorifying God. And all the people who saw this gave praise to God.", "ko": "곧 보게 되어 하나님께 영광을 돌리며 예수를 좇으니 백성이 다 이를 보고 하나님을 찬양하니라"}
+  ]
+});

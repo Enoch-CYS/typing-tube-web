@@ -1,7 +1,7 @@
 // 서비스 워커 — 앱 파일을 보관해 두어 설치(PWA)와 빠른 열기를 돕습니다.
 // 인터넷이 될 때는 항상 새 파일을 먼저 받아(network-first) 고친 내용이 바로 보이게 합니다.
 // 유튜브 영상은 보관하지 않습니다(영상 재생에는 인터넷이 필요).
-const CACHE = "typing-tube-v63";
+const CACHE = "typing-tube-v64";
 const ASSETS = [
   "./",
   "./index.html",
@@ -89,6 +89,27 @@ const ASSETS = [
   "./data/bible/lk22.js",
   "./data/bible/lk23.js",
   "./data/bible/lk24.js",
+  "./data/bible/jn01.js",
+  "./data/bible/jn02.js",
+  "./data/bible/jn03.js",
+  "./data/bible/jn04.js",
+  "./data/bible/jn05.js",
+  "./data/bible/jn06.js",
+  "./data/bible/jn07.js",
+  "./data/bible/jn08.js",
+  "./data/bible/jn09.js",
+  "./data/bible/jn10.js",
+  "./data/bible/jn11.js",
+  "./data/bible/jn12.js",
+  "./data/bible/jn13.js",
+  "./data/bible/jn14.js",
+  "./data/bible/jn15.js",
+  "./data/bible/jn16.js",
+  "./data/bible/jn17.js",
+  "./data/bible/jn18.js",
+  "./data/bible/jn19.js",
+  "./data/bible/jn20.js",
+  "./data/bible/jn21.js",
   "./data/dict.js",
   "./js/ui.js",
   "./js/storage.js",

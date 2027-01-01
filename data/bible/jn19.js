@@ -1,0 +1,52 @@
+// 📖 영어 성경 — 요한복음 19장. docs/자료/영어성경/만들기.py 가 만든 파일입니다(본문을 손으로 고치지 않기).
+// 영문: Berean Standard Bible(퍼블릭 도메인) · 한글 ko: 성경전서 개역한글판, 대한성서공회(한 글자도 고치지 않음)
+// easy(쉬운 풀이)·notes(숙어)는 새로 쓴 글이며 윤석 님이 확인한 것만 넣습니다.
+window.TT = window.TT || {};
+(TT.bible = TT.bible || []).push({
+  code: "jn", book: "요한복음", no: 19,
+  days: [{"from": 1, "to": 11, "title": "가시 면류관"}, {"from": 12, "to": 22, "title": "유대인의 왕"}, {"from": 23, "to": 30, "title": "다 이루었다"}, {"from": 31, "to": 37, "title": "창에 찔리신 예수님"}, {"from": 38, "to": 42, "title": "새 무덤에 장사되심"}],
+  verses: [
+    {"v": 1, "en": "Then Pilate took Jesus and had Him flogged.", "ko": "이에 빌라도가 예수를 데려다가 채찍질하더라"},
+    {"v": 2, "en": "The soldiers twisted together a crown of thorns, set it on His head, and dressed Him in a purple robe.", "ko": "군병들이 가시로 면류관을 엮어 그의 머리에 씌우고 자색 옷을 입히고"},
+    {"v": 3, "en": "And they went up to Him again and again, saying, “Hail, King of the Jews!” and slapping Him in the face.", "ko": "앞에 와서 가로되 유대인의 왕이여 평안할찌어다 하며 손바닥으로 때리더라"},
+    {"v": 4, "en": "Once again Pilate came out and said to the Jews, “Look, I am bringing Him out to you to let you know that I find no basis for a charge against Him.”", "ko": "빌라도가 다시 밖에 나가 말하되 보라 이 사람을 데리고 너희에게 나오나니 이는 내가 그에게서 아무 죄도 찾지 못한 것을 너희로 알게 하려 함이로라 하더라"},
+    {"v": 5, "en": "When Jesus came out wearing the crown of thorns and the purple robe, Pilate said to them, “Here is the man!”", "ko": "이에 예수께서 가시 면류관을 쓰고 자색 옷을 입고 나오시니 빌라도가 저희에게 말하되 보라 이 사람이로다 하매"},
+    {"v": 6, "en": "As soon as the chief priests and officers saw Him, they shouted, “Crucify Him! Crucify Him!” “You take Him and crucify Him,” Pilate replied, “for I find no basis for a charge against Him.”", "ko": "대제사장들과 하속들이 예수를 보고 소리질러 가로되 십자가에 못 박게 하소서 십자가에 못 박게 하소서 하는지라 빌라도가 가로되 너희가 친히 데려다가 십자가에 못 박으라 나는 그에게서 죄를 찾지 못하노라"},
+    {"v": 7, "en": "“We have a law,” answered the Jews, “and according to that law He must die, because He declared Himself to be the Son of God.”", "ko": "유대인들이 대답하되 우리에게 법이 있으니 그 법대로 하면 저가 당연히 죽을 것은 저가 자기를 하나님 아들이라 함이니이다"},
+    {"v": 8, "en": "When Pilate heard this statement, he was even more afraid,", "ko": "빌라도가 이 말을 듣고 더욱 두려워하여"},
+    {"v": 9, "en": "and he went back into the Praetorium. “Where are You from?” he asked. But Jesus gave no answer.", "ko": "다시 관정에 들어가서 예수께 말하되 너는 어디로서냐 하되 예수께서 대답하여 주지 아니하시는지라"},
+    {"v": 10, "en": "So Pilate said to Him, “Do You refuse to speak to me? Do You not know that I have authority to release You and authority to crucify You?”", "ko": "빌라도가 가로되 내게 말하지 아니하느냐 내가 너를 놓을 권세도 있고 십자가에 못 박을 권세도 있는줄 알지 못하느냐"},
+    {"v": 11, "en": "Jesus answered, “You would have no authority over Me if it were not given to you from above. Therefore the one who handed Me over to you is guilty of greater sin.”", "ko": "예수께서 대답하시되 위에서 주지 아니하셨더면 나를 해할 권세가 없었으리니 그러므로 나를 네게 넘겨 준 자의 죄는 더 크니라 하시니"},
+    {"v": 12, "en": "From then on, Pilate tried to release Him, but the Jews kept shouting, “If you release this man, you are no friend of Caesar. Anyone who declares himself a king is defying Caesar.”", "ko": "이러하므로 빌라도가 예수를 놓으려고 힘썼으나 유대인들이 소리질러 가로되 이 사람을 놓으면 가이사의 충신이 아니니이다 무릇 자기를 왕이라 하는 자는 가이사를 반역하는 것이니이다"},
+    {"v": 13, "en": "When Pilate heard these words, he brought Jesus out and sat on the judgment seat at a place called the Stone Pavement, which in Hebrew is Gabbatha.", "ko": "빌라도가 이 말을 듣고 예수를 끌고 나와서 박석(히브리 말로 가바다)이란 곳에서 재판석에 앉았더라"},
+    {"v": 14, "en": "It was the day of Preparation for the Passover, about the sixth hour. And Pilate said to the Jews, “Here is your King!”", "ko": "이 날은 유월절의 예비일이요 때는 제 육시라 빌라도가 유대인들에게 이르되 보라 너희 왕이로다"},
+    {"v": 15, "en": "At this, they shouted, “Away with Him! Away with Him! Crucify Him!” “Shall I crucify your King?” Pilate asked. “We have no king but Caesar,” replied the chief priests.", "ko": "저희가 소리지르되 없이 하소서 없이 하소서 저를 십자가에 못 박게 하소서 빌라도가 가로되 내가 너희 왕을 십자가에 못 박으랴 대제사장들이 대답하되 가이사 외에는 우리에게 왕이 없나이다 하니"},
+    {"v": 16, "en": "Then Pilate handed Jesus over to be crucified, and the soldiers took Him away.", "ko": "이에 예수를 십자가에 못 박히게 저희에게 넘겨주니라"},
+    {"v": 17, "en": "Carrying His own cross, He went out to The Place of the Skull, which in Hebrew is called Golgotha.", "ko": "저희가 예수를 맡으매 예수께서 자기의 십자가를 지시고 해골(히브리 말로 골고다)이라 하는 곳에 나오시니"},
+    {"v": 18, "en": "There they crucified Him, and with Him two others, one on each side, with Jesus in the middle.", "ko": "저희가 거기서 예수를 십자가에 못 박을쌔 다른 두 사람도 그와 함께 좌우편에 못 박으니 예수는 가운데 있더라"},
+    {"v": 19, "en": "Pilate also had a notice posted on the cross. It read: JESUS OF NAZARETH, THE KING OF THE JEWS.", "ko": "빌라도가 패를 써서 십자가 위에 붙이니 나사렛 예수 유대인의 왕이라 기록되었더라"},
+    {"v": 20, "en": "Many of the Jews read this sign, because the place where Jesus was crucified was near the city, and it was written in Hebrew, Latin, and Greek.", "ko": "예수의 못 박히신 곳이 성에서 가까운고로 많은 유대인이 이 패를 읽는데 히브리와 로마와 헬라 말로 기록되었더라"},
+    {"v": 21, "en": "So the chief priests of the Jews said to Pilate, “Do not write, ‘The King of the Jews,’ but only that He said, ‘I am the King of the Jews.’”", "ko": "유대인의 대제사장들이 빌라도에게 이르되 유대인의 왕이라 말고 자칭 유대인의 왕이라 쓰라 하니"},
+    {"v": 22, "en": "Pilate answered, “What I have written, I have written.”", "ko": "빌라도가 대답하되 나의 쓸 것을 썼다 하니라"},
+    {"v": 23, "en": "When the soldiers had crucified Jesus, they divided His garments into four parts, one for each soldier, with the tunic remaining. It was seamless, woven in one piece from top to bottom.", "ko": "군병들이 예수를 십자가에 못 박고 그의 옷을 취하여 네 깃에 나눠 각각 한 깃씩 얻고 속옷도 취하니 이 속옷은 호지 아니하고 위에서부터 통으로 짠 것이라"},
+    {"v": 24, "en": "So they said to one another, “Let us not tear it. Instead, let us cast lots to see who will get it.” This was to fulfill the Scripture: “They divided My garments among them, and cast lots for My clothing.” So that is what the soldiers did.", "ko": "군병들이 서로 말하되 이것을 찢지 말고 누가 얻나 제비 뽑자 하니 이는 성경에 저희가 내 옷을 나누고 내 옷을 제비 뽑나이다 한 것을 응하게 하려 함이러라 군병들은 이런 일을 하고"},
+    {"v": 25, "en": "Near the cross of Jesus stood His mother and her sister, as well as Mary the wife of Clopas and Mary Magdalene.", "ko": "예수의 십자가 곁에는 그 모친과 이모와 글로바의 아내 마리아와 막달라 마리아가 섰는지라"},
+    {"v": 26, "en": "When Jesus saw His mother and the disciple whom He loved standing nearby, He said to His mother, “Woman, here is your son.”", "ko": "예수께서 그 모친과 사랑하시는 제자가 곁에 섰는 것을 보시고 그 모친께 말씀하시되 여자여 보소서 아들이니이다 하시고"},
+    {"v": 27, "en": "Then He said to the disciple, “Here is your mother.” So from that hour, this disciple took her into his home.", "ko": "또 그 제자에게 이르시되 보라 네 어머니라 하신대 그 때부터 그 제자가 자기 집에 모시니라"},
+    {"v": 28, "en": "After this, knowing that everything had now been accomplished, and to fulfill the Scripture, Jesus said, “I am thirsty.”", "ko": "이 후에 예수께서 모든 일이 이미 이룬줄 아시고 성경으로 응하게 하려하사 가라사대 내가 목마르다 하시니"},
+    {"v": 29, "en": "A jar of sour wine was sitting there. So they soaked a sponge in the wine, put it on a stalk of hyssop, and lifted it to His mouth.", "ko": "거기 신 포도주가 가득히 담긴 그릇이 있는지라 사람들이 신 포도주를 머금은 해융을 우슬초에 매어 예수의 입에 대니"},
+    {"v": 30, "en": "When Jesus had received the sour wine, He said, “It is finished.” And bowing His head, He yielded up His spirit.", "ko": "예수께서 신 포도주를 받으신 후 가라사대 다 이루었다 하시고 머리를 숙이시고 영혼이 돌아가시니라"},
+    {"v": 31, "en": "It was the day of Preparation, and the next day was a High Sabbath. In order that the bodies would not remain on the cross during the Sabbath, the Jews asked Pilate to have the legs broken and the bodies removed.", "ko": "이 날은 예비일이라 유대인들은 그 안식일이 큰 날이므로 그 안식일에 시체들을 십자가에 두지 아니하려 하여 빌라도에게 그들의 다리를 꺾어 시체를 치워 달라 하니"},
+    {"v": 32, "en": "So the soldiers came and broke the legs of the first man who had been crucified with Jesus, and those of the other.", "ko": "군병들이 가서 예수와 함께 못 박힌 첫째 사람과 또 그 다른 사람의 다리를 꺾고"},
+    {"v": 33, "en": "But when they came to Jesus and saw that He was already dead, they did not break His legs.", "ko": "예수께 이르러는 이미 죽은 것을 보고 다리를 꺾지 아니하고"},
+    {"v": 34, "en": "Instead, one of the soldiers pierced His side with a spear, and immediately blood and water flowed out.", "ko": "그 중 한 군병이 창으로 옆구리를 찌르니 곧 피와 물이 나오더라"},
+    {"v": 35, "en": "The one who saw it has testified to this, and his testimony is true. He knows that he is telling the truth, so that you also may believe.", "ko": "이를 본 자가 증거하였으니 그 증거가 참이라 저가 자기의 말하는 것이 참인줄 알고 너희로 믿게 하려함이니라"},
+    {"v": 36, "en": "Now these things happened so that the Scripture would be fulfilled: “Not one of His bones will be broken.”", "ko": "이 일이 이룬 것은 그 뼈가 하나도 꺾이우지 아니하리라 한 성경을 응하게 하려함이라"},
+    {"v": 37, "en": "And, as another Scripture says: “They will look on the One they have pierced.”", "ko": "또 다른 성경에 저희가 그 찌른 자를 보리라 하였느니라"},
+    {"v": 38, "en": "Afterward, Joseph of Arimathea, who was a disciple of Jesus (but secretly for fear of the Jews), asked Pilate to let him remove the body of Jesus. Pilate gave him permission, so he came and removed His body.", "ko": "아리마대 사람 요셉이 예수의 제자나 유대인을 두려워하여 은휘하더니 이 일 후에 빌라도더러 예수의 시체를 가져가기를 구하매 빌라도가 허락하는지라 이에 가서 예수의 시체를 가져가니라"},
+    {"v": 39, "en": "Nicodemus, who had previously come to Jesus at night, also brought a mixture of myrrh and aloes, about seventy-five pounds.", "ko": "일찍 예수께 밤에 나아왔던 니고데모도 몰약과 침향 섞은 것을 백 근쯤 가지고 온지라"},
+    {"v": 40, "en": "So they took the body of Jesus and wrapped it in linen cloths with the spices, according to the Jewish burial custom.", "ko": "이에 예수의 시체를 가져다가 유대인의 장례법대로 그 향품과 함께 세마포로 쌌더라"},
+    {"v": 41, "en": "Now there was a garden in the place where Jesus was crucified, and in the garden a new tomb in which no one had yet been laid.", "ko": "예수의 십자가에 못 박히신 곳에 동산이 있고 동산 안에 아직 사람을 장사한 일이 없는 새 무덤이 있는지라"},
+    {"v": 42, "en": "And because it was the Jewish day of Preparation and the tomb was nearby, they placed Jesus there.", "ko": "이 날은 유대인의 예비일이요 또 무덤이 가까운고로 예수를 거기 두니라"}
+  ]
+});
